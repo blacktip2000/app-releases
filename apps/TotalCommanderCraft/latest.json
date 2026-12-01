@@ -1,17 +1,26 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.2.0",
-    "tag":  "TotalCommanderCraft-v0.2.0",
+    "version":  "0.3.0",
+    "tag":  "TotalCommanderCraft-v0.3.0",
     "published":  "2026-12-01",
     "summary":  [
-                    "AI 도우미가 생겼습니다. 말로 파일을 찾고, 패널에 보여 주고, 일괄로 복사·이동·삭제·이름 바꾸기를 합니다",
-                    "쓰는 AI는 설정 → AI 에서 고릅니다: GitHub Copilot, Claude, OpenAI 호환, 로컬 AI(Ollama)",
-                    "대화는 저장되어 나중에 다시 열어 볼 수 있습니다"
+                    "오른쪽 클릭 메뉴가 Windows 탐색기 메뉴와 같아졌습니다 (연결 프로그램, 보내기, 7-Zip 같은 셸 확장 포함). 설정에서 앱 메뉴로 바꿀 수 있습니다",
+                    "파일 목록 열 너비를 끌어서 바꿀 수 있고, 이름 열이 남는 폭을 모두 씁니다",
+                    "패널이 좁거나 AI 도우미를 열어도 파일 이름이 잘 보입니다"
                 ],
-    "notes":  "### 요약\r\n- AI 도우미가 생겼습니다. 말로 파일을 찾고, 패널에 보여 주고, 일괄로 복사·이동·삭제·이름 바꾸기를 합니다\r\n- 쓰는 AI는 설정 → AI 에서 고릅니다: GitHub Copilot, Claude, OpenAI 호환, 로컬 AI(Ollama)\r\n- 대화는 저장되어 나중에 다시 열어 볼 수 있습니다\r\n\r\n### Added\r\n- AI 도우미 패널: 상단 막대·사이드바 도구의 AI 버튼, 명령 메뉴, Ctrl+I. 오른쪽에 채팅 패널이 열립니다\r\n- 파일 명령: 파일 찾기(이름 마스크, 내용, 크기, 수정 날짜, 하위 폴더), 찾은 파일을 패널에 표시·선택, 폴더 이동, 새 폴더, 복사·이동·삭제(휴지통/영구)·이름 바꾸기\r\n- 확인 단계: 복사·이동·삭제·이름 바꾸기는 대상 목록을 보여 주는 확인 카드에서 \"실행\"을 눌러야 진행되고, 작업 목록에서 진행 상황을 볼 수 있습니다\r\n- 에이전트 선택: GitHub Copilot CLI, Claude Code CLI(로그인한 계정 사용), Anthropic API, OpenAI 호환 API, 로컬 AI(Ollama · LM Studio). 연결 확인 버튼\r\n- 대화 기록: 대화가 자동 저장되고, 지난 대화 목록에서 찾기·열기·이어 하기·삭제·Markdown 내보내기",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.2.0",
+    "notes":  "### 요약\n- 오른쪽 클릭 메뉴가 Windows 탐색기 메뉴와 같아졌습니다 (연결 프로그램, 보내기, 7-Zip 같은 셸 확장 포함). 설정에서 앱 메뉴로 바꿀 수 있습니다\n- 파일 목록 열 너비를 끌어서 바꿀 수 있고, 이름 열이 남는 폭을 모두 씁니다\n- 패널이 좁거나 AI 도우미를 열어도 파일 이름이 잘 보입니다\n\n### Added\n- 탐색기 오른쪽 클릭 메뉴: 파일·폴더·여러 항목·빈 곳에서 Windows 셸 메뉴가 열립니다. Shift+오른쪽 클릭은 숨은 명령까지 보여 줍니다. 맨 아래 \"TotalCommanderCraft 메뉴...\"로 앱 메뉴를 열 수 있습니다\n- 설정 → 동작 → 오른쪽 클릭 메뉴: 탐색기 메뉴 / TotalCommanderCraft 메뉴 선택. 앱 메뉴에도 \"Windows 탐색기 메뉴...\" 항목이 있습니다\n- 키보드로 메뉴 열기: Menu 키, Shift+F10\n- 열 머리글 오른쪽 클릭: 열 보이기/숨기기, 내용에 맞추기, 기본값으로\n- 패널 경계 두 번 클릭: 두 패널을 반반으로\n- 탭 가운데 단추 클릭: 탭 닫기\n\n### Changed\n- 모든 열 경계를 끌 수 있고(경계만 움직임), 폭은 저장되어 두 패널이 같이 씁니다\n- 폭이 모자라면 속성 → 확장자(이름에 붙여 표시) → 날짜 → 크기 열 순서로 잠시 숨기고 이름 열은 최소 폭을 지킵니다\n- 탭 줄의 + 버튼이 마지막 탭 바로 옆에 붙습니다\n- AI 도우미 패널 경계가 잘 보이고 잡기 쉬워졌고, 처음 열 때 창 폭에 맞는 크기로 열립니다\n- 좁은 패널에서는 여유 공간 표시를 숨겨 경로를 먼저 보여 줍니다 (드라이브 단추 툴팁에 표시)",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.0",
     "history":  [
+                    {
+                        "version":  "0.2.0",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "AI 도우미가 생겼습니다. 말로 파일을 찾고, 패널에 보여 주고, 일괄로 복사·이동·삭제·이름 바꾸기를 합니다",
+                                        "쓰는 AI는 설정 → AI 에서 고릅니다: GitHub Copilot, Claude, OpenAI 호환, 로컬 AI(Ollama)",
+                                        "대화는 저장되어 나중에 다시 열어 볼 수 있습니다"
+                                    ]
+                    },
                     {
                         "version":  "0.1.0",
                         "published":  "2026-12-01",
@@ -23,16 +32,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.2.0/TotalCommanderCraft-Setup-0.2.0.exe",
-                      "sha256":  "59fa43897824d59840c09ed712eec109964a9ffe1909caa89635369c99eb0d8b",
-                      "size":  13210507
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.0/TotalCommanderCraft-Setup-0.3.0.exe",
+                      "sha256":  "dff860772c5d2ef688812b551cfd8a3fb27b814f4b74d8ae83d2e07d6480fece",
+                      "size":  13268975
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.2.0/totalcommandercraft_0.2.0_amd64.deb",
-                                           "sha256":  "2ec4f1e8dd2e55083063d9ee525ea5fe251e914fbe11ec5a3a3dfe2cc6b007a4",
-                                           "size":  26045608
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.0/totalcommandercraft_0.3.0_amd64.deb",
+                                           "sha256":  "318c7a2d98e7b9eae869cb210d5254c9e85e36526a0d5a0b559ff051c612102b",
+                                           "size":  26060496
                                        }
                   }
 }
