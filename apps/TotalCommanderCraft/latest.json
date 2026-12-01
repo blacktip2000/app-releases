@@ -1,20 +1,29 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.1",
-    "tag":  "TotalCommanderCraft-v0.3.1",
+    "version":  "0.3.2",
+    "tag":  "TotalCommanderCraft-v0.3.2",
     "published":  "2026-12-01",
     "summary":  [
-                    "패널 위 경로를 탐색기처럼 마우스로 다룹니다: 경로 조각을 누르면 그 폴더로, › 는 하위 폴더 목록, 빈 곳을 누르면 직접 입력",
-                    "파일 이름 정렬이 Windows 탐색기와 같아졌습니다 (\"_\" 같은 기호 → 숫자 → 글자). 설정에서 TC 방식으로 바꿀 수 있습니다",
-                    "AI 도우미가 파일·폴더 크기, 날짜, 속성, 여유 공간, 텍스트 내용, 해시, 개수 요약을 바로 확인합니다 (읽기는 확인 없이)",
-                    "AI 채팅이 말풍선으로 보이고, 내 메시지는 오른쪽에 붙습니다. 확인 카드가 나오면 자동으로 아래로 스크롤됩니다",
-                    "열 너비는 패널마다 따로 저장되고, 열이 화면 밖으로 끌려 나가지 않습니다",
-                    "폴더 대괄호 표시 옵션, 마우스 뒤로/앞으로 단추, AI 답변 Ctrl+C 복사"
+                    "AI 도우미가 파일 목록을 보여 줄 때 모든 파일을 선택(표시)해 두지 않습니다. 그래서 목록에서 Del이나 F5를 누르면 커서에 있는 항목만 대상이 됩니다",
+                    "AI 채팅의 중간 과정(도구 호출·결과)은 \"▸ 작업 과정 · N단계\"로 접혀 보이고, 누르면 펼쳐집니다",
+                    "도구 결과 줄(\"→ 왼쪽 패널에 …\")이 두 번씩 나오던 문제를 고쳤습니다"
                 ],
-    "notes":  "### 요약\n- 패널 위 경로를 탐색기처럼 마우스로 다룹니다: 경로 조각을 누르면 그 폴더로, › 는 하위 폴더 목록, 빈 곳을 누르면 직접 입력\n- 파일 이름 정렬이 Windows 탐색기와 같아졌습니다 (\"_\" 같은 기호 → 숫자 → 글자). 설정에서 TC 방식으로 바꿀 수 있습니다\n- AI 도우미가 파일·폴더 크기, 날짜, 속성, 여유 공간, 텍스트 내용, 해시, 개수 요약을 바로 확인합니다 (읽기는 확인 없이)\n- AI 채팅이 말풍선으로 보이고, 내 메시지는 오른쪽에 붙습니다. 확인 카드가 나오면 자동으로 아래로 스크롤됩니다\n- 열 너비는 패널마다 따로 저장되고, 열이 화면 밖으로 끌려 나가지 않습니다\n- 폴더 대괄호 표시 옵션, 마우스 뒤로/앞으로 단추, AI 답변 Ctrl+C 복사\n\n### Added\n- 경로 막대(브레드크럼): 경로 조각 클릭 = 그 폴더로 이동, 조각 옆 › = 하위 폴더 드롭다운, 빈 곳 클릭 = 경로 직접 입력(Enter 이동, Esc 취소). 폭이 모자라면 앞쪽 조각은 « 메뉴로\n- 설정 → 화면 → 이름 정렬: Windows 탐색기와 같게(기본) / Total Commander 방식(자연 정렬) / 글자 코드순\n- 설정 → 화면 → 폴더 이름을 대괄호로 감싸기: 끄면 폴더 이름이 대괄호 없이 보입니다. 기본은 켜짐\n- 마우스 뒤로/앞으로 단추(4·5번): 단추를 누른 쪽 패널이 이전·다음 폴더로 갑니다\n- AI 읽기 도구: 폴더 크기(dir_size), 여유 공간(disk_space), 텍스트 미리 보기(read_text), 해시(file_hash: MD5/SHA-1/SHA-256), 폴더 요약(folder_summary: 확장자별 개수·크기, 큰 파일, 최근 파일). 목록·정보에 크기·날짜·속성·만든 시각 포함\n- AI 답변 오른쪽 클릭 → \"선택한 글자 복사\"\n\n### Changed\n- 읽기 도구는 확인 없이 바로 실행되고, 복사·이동·삭제·이름 바꾸기만 [실행]/[취소] 카드로 확인합니다\n- GitHub Copilot·Claude Code(CLI) 에이전트도 앱 읽기 도구를 쓸 수 있습니다 (CLI의 셸 명령 승인이 필요 없음). 읽기 전용 명령 허용 목록도 넓혔습니다\n- 같은 질문 안에서 같은 작업은 한 번만 확인합니다. AI가 \"확인\"을 입력하라고 묻지 않고 바로 카드를 띄웁니다\n- 열 너비를 왼쪽·오른쪽 패널마다 따로 저장합니다\n\n### Fixed\n- AI 채팅 메시지 배경(말풍선)이 그려지지 않던 문제\n- 확인 카드가 붙어도 채팅이 아래로 스크롤되지 않아 [실행]/[취소] 버튼이 안 보이던 문제\n- AI 답변에서 글자를 골라 Ctrl+C를 누르면 파일 복사 단축키가 먼저 동작하던 문제\n- 열 경계를 끝까지 끌면 열이 화면 밖으로 밀려나던 문제 (이름 열 최소 폭, 다른 열 최대 폭 제한)",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.1",
+    "notes":  "### 요약\n- AI 도우미가 파일 목록을 보여 줄 때 모든 파일을 선택(표시)해 두지 않습니다. 그래서 목록에서 Del이나 F5를 누르면 커서에 있는 항목만 대상이 됩니다\n- AI 채팅의 중간 과정(도구 호출·결과)은 \"▸ 작업 과정 · N단계\"로 접혀 보이고, 누르면 펼쳐집니다\n- 도구 결과 줄(\"→ 왼쪽 패널에 …\")이 두 번씩 나오던 문제를 고쳤습니다\n\n### Changed\n- AI의 파일 보여 주기(select_files)는 기본으로 보여 주기만 하고, \"선택해 줘\"처럼 선택을 원할 때만 표시합니다\n- 결과 목록을 보여 줄 때 커서를 \"..\"가 아니라 첫 결과에 둡니다\n- 연속된 중간 과정은 한 묶음으로 접혀 있고 마지막 단계만 요약해 보여 줍니다\n\n### Fixed\n- 앱 도구 결과 줄이 채팅에 두 번 표시되던 문제\n- 긴 경로가 들어간 중간 과정 줄이 채팅을 가로로 넓혀 말풍선·카드가 잘리던 문제",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.2",
     "history":  [
+                    {
+                        "version":  "0.3.1",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "패널 위 경로를 탐색기처럼 마우스로 다룹니다: 경로 조각을 누르면 그 폴더로, › 는 하위 폴더 목록, 빈 곳을 누르면 직접 입력",
+                                        "파일 이름 정렬이 Windows 탐색기와 같아졌습니다 (\"_\" 같은 기호 → 숫자 → 글자). 설정에서 TC 방식으로 바꿀 수 있습니다",
+                                        "AI 도우미가 파일·폴더 크기, 날짜, 속성, 여유 공간, 텍스트 내용, 해시, 개수 요약을 바로 확인합니다 (읽기는 확인 없이)",
+                                        "AI 채팅이 말풍선으로 보이고, 내 메시지는 오른쪽에 붙습니다. 확인 카드가 나오면 자동으로 아래로 스크롤됩니다",
+                                        "열 너비는 패널마다 따로 저장되고, 열이 화면 밖으로 끌려 나가지 않습니다",
+                                        "폴더 대괄호 표시 옵션, 마우스 뒤로/앞으로 단추, AI 답변 Ctrl+C 복사"
+                                    ]
+                    },
                     {
                         "version":  "0.3.0",
                         "published":  "2026-12-01",
@@ -44,16 +53,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.1/TotalCommanderCraft-Setup-0.3.1.exe",
-                      "sha256":  "d4369f023bc173f739635e947033e45c55688a8c323703b3fa2df14204e25ff1",
-                      "size":  13310875
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.2/TotalCommanderCraft-Setup-0.3.2.exe",
+                      "sha256":  "66800c993d3f21d47f54c4def6e5a63bf0c8b1fa7d0e964b0b1da54563da40c0",
+                      "size":  13312726
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.1/totalcommandercraft_0.3.1_amd64.deb",
-                                           "sha256":  "dd1e85a1e5329451f4f27434668b2525e69cc18b613c22892e1d45bdb4ade663",
-                                           "size":  26093404
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.2/totalcommandercraft_0.3.2_amd64.deb",
+                                           "sha256":  "fb1dbac4d29fd3fd3ad496113b7ae3d4a667a4e5f30ea2ae696d4c0325850dd7",
+                                           "size":  26093964
                                        }
                   }
 }
