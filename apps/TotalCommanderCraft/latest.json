@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.4",
-    "tag":  "TotalCommanderCraft-v0.3.4",
+    "version":  "0.3.5",
+    "tag":  "TotalCommanderCraft-v0.3.5",
     "published":  "2026-12-01",
     "summary":  [
-                    "휴지통에 넣을 수 없는 항목(경로가 너무 긴 파일, 네트워크 위치 등)은 Windows 탐색기처럼 이유를 보여 주고 영구 삭제할지 묻습니다"
+                    "파일·폴더 아이콘이 Windows 탐색기와 같은 시스템 아이콘으로 보입니다 (엑셀·워드·PDF 등 연결된 프로그램 아이콘). Linux는 데스크톱 테마의 파일 형식 아이콘을 씁니다"
                 ],
-    "notes":  "### 요약\n- 휴지통에 넣을 수 없는 항목(경로가 너무 긴 파일, 네트워크 위치 등)은 Windows 탐색기처럼 이유를 보여 주고 영구 삭제할지 묻습니다\n\n### Changed\n- 휴지통 삭제(F8/Del)가 일부 항목에서 실패하면 \"N개 항목은 휴지통에 넣을 수 없습니다. 영구 삭제할까요?\" 창이 뜹니다. 이유(예: 경로가 너무 깁니다 (312자, 휴지통은 259자까지))와 항목 목록을 보여 주고, [영구 삭제]를 누르면 그 항목만 바로 삭제합니다\n- 휴지통 실패 이유를 더 구체적으로 알려 줍니다 (긴 경로, 네트워크 위치, 시스템이 알려 준 오류)",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.4",
+    "notes":  "### 요약\n- 파일·폴더 아이콘이 Windows 탐색기와 같은 시스템 아이콘으로 보입니다 (엑셀·워드·PDF 등 연결된 프로그램 아이콘). Linux는 데스크톱 테마의 파일 형식 아이콘을 씁니다\n\n### Added\n- 설정 → 화면 → 파일 아이콘을 시스템(탐색기) 아이콘으로 (기본 켜짐). 끄면 이전의 앱 아이콘으로 돌아갑니다\n- 검색 결과 목록도 같은 아이콘을 씁니다\n\n### Changed\n- 아이콘은 확장자별로 한 번만 읽어 기억해 두므로, 큰 폴더에서도 목록 속도가 그대로입니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.5",
     "history":  [
+                    {
+                        "version":  "0.3.4",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "휴지통에 넣을 수 없는 항목(경로가 너무 긴 파일, 네트워크 위치 등)은 Windows 탐색기처럼 이유를 보여 주고 영구 삭제할지 묻습니다"
+                                    ]
+                    },
                     {
                         "version":  "0.3.3",
                         "published":  "2026-12-01",
@@ -68,16 +75,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.4/TotalCommanderCraft-Setup-0.3.4.exe",
-                      "sha256":  "c0617dcb0af32f508030a8af7fa431035fa64040b9fc67afbb281c89a3a98ca7",
-                      "size":  13317643
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.5/TotalCommanderCraft-Setup-0.3.5.exe",
+                      "sha256":  "82f933f3fadee41d41022ac65e2c8de0826095b5dd5a765c8cdc4ed63b2c3e89",
+                      "size":  13318043
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.4/totalcommandercraft_0.3.4_amd64.deb",
-                                           "sha256":  "77d1652e5775a40a054ad8aabac474ab8a52e4821c8f305f3523e59ba416f174",
-                                           "size":  26101940
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.5/totalcommandercraft_0.3.5_amd64.deb",
+                                           "sha256":  "52ee56bffeb9ce67917caac7e5a582159ece3c6d4971cbd8aebcbd0cfa4aab3c",
+                                           "size":  26102992
                                        }
                   }
 }
