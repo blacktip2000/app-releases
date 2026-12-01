@@ -1,15 +1,24 @@
 {
     "schema":  1,
     "app":  "SnackView",
-    "version":  "1.1.3",
-    "tag":  "SnackView-v1.1.3",
-    "published":  "2026-11-30",
+    "version":  "1.2.0",
+    "tag":  "SnackView-v1.2.0",
+    "published":  "2026-12-01",
     "summary":  [
-                    "Linux: 캡처 영역을 고를 때 선택 화면이 깨지거나 잔상이 남던 문제 수정"
+                    "동영상 보기: 파일 목록에 동영상도 함께 나오고(첫 프레임 썸네일), 열면 바로 재생",
+                    "이슈 분석용: 오른쪽 아래 재생 시각(mm:ss.mmm)과 프레임 번호 표시, 단축키로 1프레임씩 이동",
+                    "코덱 설치 필요 없음 (FFmpeg 디코더 동봉 — H.264, H.265/HEVC, VP8/VP9, MPEG-4, MPEG-2, WMV 등)"
                 ],
-    "notes":  "## SnackView 1.1.3\r\n\r\n### 요약\r\n- Linux: 캡처 영역을 고를 때 선택 화면이 깨지거나 잔상이 남던 문제 수정\r\n\r\n### 변경 사항\r\n- 캡처 선택 화면이 마우스를 움직일 때마다 전체 화면을 다시 그리지 않고 바뀐 부분(선택 영역·안내선·돋보기·크기 표시)만 다시 그림 — 큰 화면·여러 모니터에서 더 부드러움 (Windows 포함)\r\n- Linux: 화면 전체를 덮는 선택 창에 컴포지터 우회를 하지 말라는 표시(_NET_WM_BYPASS_COMPOSITOR)를 달아 GNOME 등에서 화면이 깨지는 현상 방지\r\n- 사용자 환경에 Qt 배율 변수(QT_SCALE_FACTOR 등)가 있어도 캡처 선택 화면이 확대돼 어긋나지 않음\r\n\r\n### 설치\r\n- Windows: SnackView-Setup-1.1.3.exe (앱 안 업데이트로도 설치됨)\r\n- Ubuntu/Debian: sudo apt install ./snackview_1.1.3_amd64.deb",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackView-v1.1.3",
+    "notes":  "## SnackView 1.2.0\r\n\r\n### 요약\r\n- 동영상 보기: 파일 목록에 동영상도 함께 나오고(첫 프레임 썸네일), 열면 바로 재생\r\n- 이슈 분석용: 오른쪽 아래 재생 시각(mm:ss.mmm)과 프레임 번호 표시, 단축키로 1프레임씩 이동\r\n- 코덱 설치 필요 없음 (FFmpeg 디코더 동봉 — H.264, H.265/HEVC, VP8/VP9, MPEG-4, MPEG-2, WMV 등)\r\n\r\n### 동영상\r\n- 지원 형식: mp4, m4v, mov, mkv, webm, avi, wmv, asf, flv, 3gp, ts, mts, m2ts, mpg, mpeg, ogv\r\n- 목록: 첫 프레임 썸네일 + 재생 배지, 미리보기 창에 해상도·길이·fps\r\n- 재생 화면: 재생/일시정지, 정지, 이전/다음 프레임, 시크 막대(클릭한 곳으로 이동), 재생 속도(0.25×~4×), 반복, 볼륨/음소거, 현재 프레임 복사, 전체 화면\r\n- 단축키\r\n  - Space / K: 재생·일시정지\r\n  - , / . (또는 Ctrl+← / Ctrl+→): 이전 / 다음 프레임\r\n  - ← / →: 5초, Shift+← / Shift+→: 1초 이동\r\n  - Home / End: 처음 / 마지막 프레임\r\n  - ↑ / ↓, 마우스 휠: 볼륨, M: 음소거\r\n  - [ / ]: 재생 속도, Backspace: 1×\r\n  - R: 반복 재생\r\n  - Ctrl+C: 현재 프레임 복사, Ctrl+E: 현재 프레임을 편집기로\r\n  - PageUp / PageDown: 이전 / 다음 파일, F 또는 더블클릭: 전체 화면, Enter / Esc: 목록으로\r\n- 슬라이드 쇼는 사진만 넘김\r\n\r\n### 설치\r\n- Windows: SnackView-Setup-1.2.0.exe (앱 안 업데이트로도 설치됨)\r\n- Ubuntu/Debian: sudo apt install ./snackview_1.2.0_amd64.deb",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackView-v1.2.0",
     "history":  [
+                    {
+                        "version":  "1.1.3",
+                        "published":  "2026-11-30",
+                        "summary":  [
+                                        "Linux: 캡처 영역을 고를 때 선택 화면이 깨지거나 잔상이 남던 문제 수정"
+                                    ]
+                    },
                     {
                         "version":  "1.1.2",
                         "published":  "2026-11-19",
@@ -53,16 +62,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.1.3/SnackView-Setup-1.1.3.exe",
-                      "sha256":  "09479b7d0b693ac19a57308f4460ea3d482942ea1f9b53d64c9c891fc9501375",
-                      "size":  14549581
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.0/SnackView-Setup-1.2.0.exe",
+                      "sha256":  "3463b29d636b521d737841b5bc0f8a5a6462d33c12cc1ce17191b8547b8a877d",
+                      "size":  22202000
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.1.3/snackview_1.1.3_amd64.deb",
-                                           "sha256":  "dcbcf90031075f7aad1e261167aca29f83aaea3f95f87f4643ad281b7e74e9da",
-                                           "size":  27513376
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.0/snackview_1.2.0_amd64.deb",
+                                           "sha256":  "fe1135ba24a9b8286d93e760064ded1b4732bba6c0665398404742ff8bf2afc9",
+                                           "size":  40062624
                                        }
                   }
 }
