@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "SnackView",
-    "version":  "1.2.4",
-    "tag":  "SnackView-v1.2.4",
+    "version":  "1.2.5",
+    "tag":  "SnackView-v1.2.5",
     "published":  "2026-12-02",
     "summary":  [
-                    "\u0027응답 없음\u0027 진단 기록 보강: 멈춘 순간의 스레드 호출 위치가 기록되지 않던 경우 수정"
+                    "동영상 재생 화면이 \u0027응답 없음\u0027이 되던 문제 수정 (Windows)"
                 ],
-    "notes":  "## SnackView 1.2.4\r\n\r\n### 요약\r\n- \u0027응답 없음\u0027 진단 기록 보강: 멈춘 순간의 스레드 호출 위치가 기록되지 않던 경우 수정\r\n\r\n### 변경 사항\r\n- 화면이 멈췄을 때 호출 위치를 잠금 없이 먼저 기록하고, 함수 이름은 별도로 덧붙임 (멈춘 스레드가 DLL 로딩 중이어도 기록됨)\r\n- 동영상 재생 화면의 키 입력, 화면 갱신, 목록으로 돌아가기 등 작업 이름을 기록해 멈춘 지점을 더 좁힐 수 있게 함\r\n\r\n### 설치\r\n- Windows: SnackView-Setup-1.2.4.exe (앱 안 업데이트로도 설치됨)\r\n- Ubuntu/Debian: sudo apt install ./snackview_1.2.4_amd64.deb",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackView-v1.2.4",
+    "notes":  "## SnackView 1.2.5\r\n\r\n### 요약\r\n- 동영상 재생 화면이 \u0027응답 없음\u0027이 되던 문제 수정 (Windows)\r\n\r\n### 원인\r\n- 보내 주신 진단 기록에서, 화면 그리기(영상 확대·축소) 도중 Qt 내부 작업 스레드를 기다리다 멈춘 것을 확인. 같은 시각 다른 스레드는 그래픽 드라이버(D3D11) 안에서 프레임 변환을 하고 있었음\r\n\r\n### 변경 사항\r\n- 영상 프레임을 그래픽 장치·Qt 내부 스레드 풀을 쓰지 않고 직접 변환·축소 (YUV 4:2:0 / NV12 / P010 / RGB, BT.601·709·2020, 제한·전체 범위)\r\n- 화면에는 미리 줄여 둔 이미지를 그대로만 그림 (그리는 도중 확대·축소 없음, 창 크기를 바꾸면 새 크기로 다시 축소)\r\n- 동영상 디코딩은 소프트웨어로 (그래픽 드라이버 의존 제거). 목록 썸네일도 같은 변환 사용\r\n- 진단 기록 유지 (멈춤 시 스레드 호출 위치)\r\n\r\n### 설치\r\n- Windows: SnackView-Setup-1.2.5.exe (앱 안 업데이트로도 설치됨)\r\n- Ubuntu/Debian: sudo apt install ./snackview_1.2.5_amd64.deb",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackView-v1.2.5",
     "history":  [
+                    {
+                        "version":  "1.2.4",
+                        "published":  "2026-12-02",
+                        "summary":  [
+                                        "\u0027응답 없음\u0027 진단 기록 보강: 멈춘 순간의 스레드 호출 위치가 기록되지 않던 경우 수정"
+                                    ]
+                    },
                     {
                         "version":  "1.2.3",
                         "published":  "2026-12-02",
@@ -79,30 +86,19 @@
                         "summary":  [
                                         "움직이는 GIF가 확대 모드와 미리보기에서 재생됨"
                                     ]
-                    },
-                    {
-                        "version":  "1.0.0",
-                        "published":  "2026-11-09",
-                        "summary":  [
-                                        "이미지 뷰어와 화면 캡처·편집기를 하나로 합친 첫 릴리스",
-                                        "다크 테마 UI: 카드형 썸네일, 강조색 캡처 버튼, 아이콘 툴바, 사이드바 설정 창",
-                                        "뷰어 메뉴에서 캡처, Ctrl+E로 그림을 편집기로 열기, 편집 결과를 뷰어로 보기",
-                                        "뷰어·캡처 설정을 한 창에서 (탐색/보기/슬라이드 쇼/썸네일/캡처 단축키/캡처·일반)",
-                                        "Windows 10/11 x64, Ubuntu 20.04 이상(.deb) 지원, 앱 내 자동 업데이트"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.4/SnackView-Setup-1.2.4.exe",
-                      "sha256":  "8bbe30f8fea29472fe2ee53dce7ec18aa199c5b6cf48aa6384d41e35c24532f4",
-                      "size":  22217413
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.5/SnackView-Setup-1.2.5.exe",
+                      "sha256":  "723bb3593e5ffd9a8f7454396f2603feefb19f606cef7e86b19c6998a08e3967",
+                      "size":  22221570
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.4/snackview_1.2.4_amd64.deb",
-                                           "sha256":  "09731f2063b0d84f162d6c9473f76ffd75b1d57e0008e370a635cae43bc4fca8",
-                                           "size":  40082876
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.5/snackview_1.2.5_amd64.deb",
+                                           "sha256":  "0f0fc7f178071f9aceb7996ba03a19b6a9c6c9d6448ecf855e943513d14772f4",
+                                           "size":  40068492
                                        }
                   }
 }
