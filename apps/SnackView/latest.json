@@ -1,17 +1,24 @@
 {
     "schema":  1,
     "app":  "SnackView",
-    "version":  "1.2.1",
-    "tag":  "SnackView-v1.2.1",
+    "version":  "1.2.2",
+    "tag":  "SnackView-v1.2.2",
     "published":  "2026-12-02",
     "summary":  [
-                    "동영상이 재생 도중 멈추거나 앱이 \u0027응답 없음\u0027이 되던 문제 수정",
-                    "영상을 클릭해도 재생/일시정지가 바뀌지 않음 (재생 버튼·Space로만)",
-                    "프레임 이동 버튼 모양을 \u0027다음 파일\u0027 아이콘과 구분되게 변경"
+                    "동영상 일시정지 후 한 프레임씩 이동할 때 앞으로 이동이 안 되거나, 이후 재생(Space)이 안 되던 문제 수정"
                 ],
-    "notes":  "## SnackView 1.2.1\r\n\r\n### 요약\r\n- 동영상이 재생 도중 멈추거나 앱이 \u0027응답 없음\u0027이 되던 문제 수정\r\n- 영상을 클릭해도 재생/일시정지가 바뀌지 않음 (재생 버튼·Space로만)\r\n- 프레임 이동 버튼 모양을 \u0027다음 파일\u0027 아이콘과 구분되게 변경\r\n\r\n### 변경 사항\r\n- 디코딩된 프레임이 화면 표시보다 빨리 들어오면 쌓이던 문제 수정: 가장 최근 프레임만 남기고, 변환·축소는 별도 스레드에서 처리 (고해상도·고프레임 영상에서도 메모리가 늘지 않고 끝까지 재생)\r\n- 영상 클릭 = 포커스만, 더블클릭 = 전체 화면\r\n- K 키 재생/일시정지 제거 (Space만)\r\n- 프레임 이동 아이콘: 필름 한 칸 + 화살표\r\n\r\n### 설치\r\n- Windows: SnackView-Setup-1.2.1.exe (앱 안 업데이트로도 설치됨)\r\n- Ubuntu/Debian: sudo apt install ./snackview_1.2.1_amd64.deb",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackView-v1.2.1",
+    "notes":  "## SnackView 1.2.2\r\n\r\n### 요약\r\n- 동영상 일시정지 후 한 프레임씩 이동할 때 앞으로 이동이 안 되거나, 이후 재생(Space)이 안 되던 문제 수정\r\n\r\n### 변경 사항\r\n- 프레임 이동을 실제 프레임 시각 기준으로 계산: 화면 녹화·휴대폰 영상처럼 프레임 간격이 일정하지 않은(가변 프레임레이트) 영상에서도 앞/뒤로 정확히 한 프레임씩 이동\r\n- 키프레임 간격이 긴 영상(HEVC 등)에서 이동 요청을 한 번에 하나만 보내고 결과를 기다림 — 이전에는 결과가 늦으면 요청을 다시 보내 디코딩이 끝나지 않고 멈춤·재생 불가·응답 없음으로 이어질 수 있었음\r\n- 이동 중에 누른 키는 쌓아 두었다가 차례로 처리, 재생/시크를 누르면 남은 이동 취소\r\n\r\n### 설치\r\n- Windows: SnackView-Setup-1.2.2.exe (앱 안 업데이트로도 설치됨)\r\n- Ubuntu/Debian: sudo apt install ./snackview_1.2.2_amd64.deb",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackView-v1.2.2",
     "history":  [
+                    {
+                        "version":  "1.2.1",
+                        "published":  "2026-12-02",
+                        "summary":  [
+                                        "동영상이 재생 도중 멈추거나 앱이 \u0027응답 없음\u0027이 되던 문제 수정",
+                                        "영상을 클릭해도 재생/일시정지가 바뀌지 않음 (재생 버튼·Space로만)",
+                                        "프레임 이동 버튼 모양을 \u0027다음 파일\u0027 아이콘과 구분되게 변경"
+                                    ]
+                    },
                     {
                         "version":  "1.2.0",
                         "published":  "2026-12-01",
@@ -71,16 +78,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.1/SnackView-Setup-1.2.1.exe",
-                      "sha256":  "2e6696426f088c49e034a4533453d95715b363e108150a46f68a083d2d8271ed",
-                      "size":  22203336
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.2/SnackView-Setup-1.2.2.exe",
+                      "sha256":  "ecd0423ba14fe8b901242120b19c727aeb8ac62740acdf6fd66cdc4a17bac2f7",
+                      "size":  22204339
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.1/snackview_1.2.1_amd64.deb",
-                                           "sha256":  "a5b983bc29e1f7d71eb51171a468480bbf1ff58207947a1719e1c21a2e4ff5e1",
-                                           "size":  40074752
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.2.2/snackview_1.2.2_amd64.deb",
+                                           "sha256":  "15409a6067fc4b38d39fac2bcdaadeb47f5914067651e511ca3adc15b569e2f3",
+                                           "size":  40070196
                                        }
                   }
 }
