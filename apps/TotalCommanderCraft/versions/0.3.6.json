@@ -1,0 +1,97 @@
+{
+    "schema":  1,
+    "app":  "TotalCommanderCraft",
+    "version":  "0.3.6",
+    "tag":  "TotalCommanderCraft-v0.3.6",
+    "published":  "2026-12-03",
+    "summary":  [
+                    "파일 크기가 KB·MB·GB로 읽기 쉽게 보입니다. 확장자를 이름에 붙여 보일 수 있고, TortoiseGit 같은 상태 아이콘과 프로그램별 아이콘이 보입니다"
+                ],
+    "notes":  "### 요약\n- 파일 크기가 KB·MB·GB로 읽기 쉽게 보입니다. 확장자를 이름에 붙여 보일 수 있고, TortoiseGit 같은 상태 아이콘과 프로그램별 아이콘이 보입니다\n\n### Added\n- 확장자를 이름에 붙여 보이기: 설정 → 화면, 또는 목록 머리글 오른쪽 클릭. 켜면 확장자 열은 숨겨집니다 (Ctrl+F4 확장자순 정렬은 그대로)\n- 파일 크기 표시: 자동(KB/MB/GB, 기본) · MB · KB · 바이트 중에서 고를 수 있습니다. 이름에 마우스를 올리면 정확한 바이트 수가 보입니다\n\n### Fixed\n- TortoiseGit·TortoiseSVN·OneDrive 등의 상태 아이콘(오버레이)이 보이지 않던 문제\n- .exe·바로 가기(.lnk)·.ico 파일이 저마다의 아이콘 대신 같은 아이콘으로 보이던 문제\n\n### Changed\n- 아이콘은 보이는 줄만 백그라운드에서 읽으므로 큰 폴더에서도 목록 속도는 그대로입니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.6",
+    "history":  [
+                    {
+                        "version":  "0.3.5",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "파일·폴더 아이콘이 Windows 탐색기와 같은 시스템 아이콘으로 보입니다 (엑셀·워드·PDF 등 연결된 프로그램 아이콘). Linux는 데스크톱 테마의 파일 형식 아이콘을 씁니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.4",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "휴지통에 넣을 수 없는 항목(경로가 너무 긴 파일, 네트워크 위치 등)은 Windows 탐색기처럼 이유를 보여 주고 영구 삭제할지 묻습니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.3",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "끌지 않았는데 엉뚱한 폴더가 끌려서 복사되던 문제를 고쳤습니다",
+                                        "끌어 놓아 복사·이동할 때 확인 창이 나옵니다 (TC 기본값과 같음, 설정에서 끌 수 있음)"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.2",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "AI 도우미가 파일 목록을 보여 줄 때 모든 파일을 선택(표시)해 두지 않습니다. 그래서 목록에서 Del이나 F5를 누르면 커서에 있는 항목만 대상이 됩니다",
+                                        "AI 채팅의 중간 과정(도구 호출·결과)은 \"▸ 작업 과정 · N단계\"로 접혀 보이고, 누르면 펼쳐집니다",
+                                        "도구 결과 줄(\"→ 왼쪽 패널에 …\")이 두 번씩 나오던 문제를 고쳤습니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.1",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "패널 위 경로를 탐색기처럼 마우스로 다룹니다: 경로 조각을 누르면 그 폴더로, › 는 하위 폴더 목록, 빈 곳을 누르면 직접 입력",
+                                        "파일 이름 정렬이 Windows 탐색기와 같아졌습니다 (\"_\" 같은 기호 → 숫자 → 글자). 설정에서 TC 방식으로 바꿀 수 있습니다",
+                                        "AI 도우미가 파일·폴더 크기, 날짜, 속성, 여유 공간, 텍스트 내용, 해시, 개수 요약을 바로 확인합니다 (읽기는 확인 없이)",
+                                        "AI 채팅이 말풍선으로 보이고, 내 메시지는 오른쪽에 붙습니다. 확인 카드가 나오면 자동으로 아래로 스크롤됩니다",
+                                        "열 너비는 패널마다 따로 저장되고, 열이 화면 밖으로 끌려 나가지 않습니다",
+                                        "폴더 대괄호 표시 옵션, 마우스 뒤로/앞으로 단추, AI 답변 Ctrl+C 복사"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.0",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "오른쪽 클릭 메뉴가 Windows 탐색기 메뉴와 같아졌습니다 (연결 프로그램, 보내기, 7-Zip 같은 셸 확장 포함). 설정에서 앱 메뉴로 바꿀 수 있습니다",
+                                        "파일 목록 열 너비를 끌어서 바꿀 수 있고, 이름 열이 남는 폭을 모두 씁니다",
+                                        "패널이 좁거나 AI 도우미를 열어도 파일 이름이 잘 보입니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.2.0",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "AI 도우미가 생겼습니다. 말로 파일을 찾고, 패널에 보여 주고, 일괄로 복사·이동·삭제·이름 바꾸기를 합니다",
+                                        "쓰는 AI는 설정 → AI 에서 고릅니다: GitHub Copilot, Claude, OpenAI 호환, 로컬 AI(Ollama)",
+                                        "대화는 저장되어 나중에 다시 열어 볼 수 있습니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.1.0",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "Total Commander 단축키를 그대로 쓰는 두 패널 파일 관리자 첫 버전",
+                                        "백그라운드 복사·이동 + 대기열, ZIP을 폴더처럼, FTP 연결",
+                                        "파일 찾기, 다중 이름 바꾸기, 폴더 동기화, 빠른 보기"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.6/TotalCommanderCraft-Setup-0.3.6.exe",
+                      "sha256":  "4e565f00947d3060ca571f5fd6fa986bb24bef169770aad7763e0e8ee687bdc1",
+                      "size":  13331445
+                  },
+    "platforms":  {
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.6/totalcommandercraft_0.3.6_amd64.deb",
+                                           "sha256":  "2863fbac4ea0ef719c9f7758706f9e9dfc467a527f88c3c21c8d964ca18bf1f4",
+                                           "size":  26116928
+                                       }
+                  }
+}
