@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.6",
-    "tag":  "TotalCommanderCraft-v0.3.6",
+    "version":  "0.3.7",
+    "tag":  "TotalCommanderCraft-v0.3.7",
     "published":  "2026-12-03",
     "summary":  [
-                    "파일 크기가 KB·MB·GB로 읽기 쉽게 보입니다. 확장자를 이름에 붙여 보일 수 있고, TortoiseGit 같은 상태 아이콘과 프로그램별 아이콘이 보입니다"
+                    "네트워크 공유(\\\\서버\\공유)를 주소창에 바로 입력해 열 수 있고, 로그인이 필요하면 로그인 창이 뜹니다. 자주 쓰는 공유는 사이드바 \u0027네트워크\u0027에 저장해 바로 갈 수 있습니다"
                 ],
-    "notes":  "### 요약\n- 파일 크기가 KB·MB·GB로 읽기 쉽게 보입니다. 확장자를 이름에 붙여 보일 수 있고, TortoiseGit 같은 상태 아이콘과 프로그램별 아이콘이 보입니다\n\n### Added\n- 확장자를 이름에 붙여 보이기: 설정 → 화면, 또는 목록 머리글 오른쪽 클릭. 켜면 확장자 열은 숨겨집니다 (Ctrl+F4 확장자순 정렬은 그대로)\n- 파일 크기 표시: 자동(KB/MB/GB, 기본) · MB · KB · 바이트 중에서 고를 수 있습니다. 이름에 마우스를 올리면 정확한 바이트 수가 보입니다\n\n### Fixed\n- TortoiseGit·TortoiseSVN·OneDrive 등의 상태 아이콘(오버레이)이 보이지 않던 문제\n- .exe·바로 가기(.lnk)·.ico 파일이 저마다의 아이콘 대신 같은 아이콘으로 보이던 문제\n\n### Changed\n- 아이콘은 보이는 줄만 백그라운드에서 읽으므로 큰 폴더에서도 목록 속도는 그대로입니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.6",
+    "notes":  "### 요약\n- 네트워크 공유(\\\\서버\\공유)를 주소창에 바로 입력해 열 수 있고, 로그인이 필요하면 로그인 창이 뜹니다. 자주 쓰는 공유는 사이드바 \u0027네트워크\u0027에 저장해 바로 갈 수 있습니다\n\n### Added\n- 주소창에 네트워크 경로 입력: \\\\192.168.0.10\\공유, \\\\NAS(서버의 공유 목록), smb://서버/공유 모두 됩니다. 한글 키보드의 ₩₩도 그대로 인식합니다\n- 로그인 창: 암호가 필요한 공유를 열면 사용자/암호를 묻고, 원하면 Windows 자격 증명 관리자에 기억합니다\n- 네트워크 드라이브 연결: 사이드바 \u0027네트워크\u0027 → 연결, 드라이브 메뉴(Alt+F1/F2), 메뉴 네트워크 → 네트워크 드라이브 연결. 드라이브 문자(Z: 등)로 연결하고 로그온 때 다시 연결할 수도 있습니다\n- 사이드바 \u0027네트워크\u0027 목록: 연결한 공유를 저장해 한 번 눌러 이동. 오른쪽 클릭으로 다른 사용자로 연결·삭제\n- 네트워크 드라이브 연결 끊기: 메뉴 네트워크 → 연결 끊기\n\n### Changed\n- 공유 맨 위에서 상위 폴더(Backspace)로 가면 그 서버의 공유 목록이 보입니다\n- 드라이브 목록에서 네트워크 드라이브는 네트워크 아이콘과 \\\\서버\\공유 이름으로 보입니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.7",
     "history":  [
+                    {
+                        "version":  "0.3.6",
+                        "published":  "2026-12-03",
+                        "summary":  [
+                                        "파일 크기가 KB·MB·GB로 읽기 쉽게 보입니다. 확장자를 이름에 붙여 보일 수 있고, TortoiseGit 같은 상태 아이콘과 프로그램별 아이콘이 보입니다"
+                                    ]
+                    },
                     {
                         "version":  "0.3.5",
                         "published":  "2026-12-01",
@@ -82,16 +89,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.6/TotalCommanderCraft-Setup-0.3.6.exe",
-                      "sha256":  "4e565f00947d3060ca571f5fd6fa986bb24bef169770aad7763e0e8ee687bdc1",
-                      "size":  13331445
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.7/TotalCommanderCraft-Setup-0.3.7.exe",
+                      "sha256":  "3bbb0aad56f455ea0501753b79599a2ac6889a1c3a298a1cf1b76c3a10555081",
+                      "size":  13359658
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.6/totalcommandercraft_0.3.6_amd64.deb",
-                                           "sha256":  "2863fbac4ea0ef719c9f7758706f9e9dfc467a527f88c3c21c8d964ca18bf1f4",
-                                           "size":  26116928
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.7/totalcommandercraft_0.3.7_amd64.deb",
+                                           "sha256":  "0e36e6c14ade40f05f7718ce8630c286f1fe6aa3489d0b5741fc771b7c258bb5",
+                                           "size":  26122512
                                        }
                   }
 }
