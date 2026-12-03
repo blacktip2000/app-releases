@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.8",
-    "tag":  "TotalCommanderCraft-v0.3.8",
+    "version":  "0.3.9",
+    "tag":  "TotalCommanderCraft-v0.3.9",
     "published":  "2026-12-03",
     "summary":  [
-                    "탭을 누르거나 새 탭을 열면 바로 그 탭의 파일 목록에서 키보드를 쓸 수 있습니다. 창이 깨져 보이던 문제와 네트워크 폴더에서 AI가 답을 못 하던 문제를 고쳤습니다"
+                    "파일·폴더 선택이 Windows 파일 탐색기와 같은 방식으로 바뀌었습니다. 붉은 표시 대신 파란 강조색으로 선택되고, 클릭·빈 곳 클릭으로 바로 해제됩니다"
                 ],
-    "notes":  "## 0.3.8\n### 요약\n- 탭을 누르거나 새 탭을 열면 바로 그 탭의 파일 목록에서 키보드를 쓸 수 있습니다. 창이 깨져 보이던 문제와 네트워크 폴더에서 AI가 답을 못 하던 문제를 고쳤습니다\n\n### Fixed\n- 탭 포커스: 탭 클릭, + 버튼, 탭 막대 더블클릭, 탭 메뉴(새 탭/탭 닫기) 뒤 파일 목록으로 포커스가 옮겨집니다\n- 창 안쪽이 작게 보이던 문제: 모니터가 꺼졌다 켜지거나, 배율·해상도가 바뀌거나, 최소화에서 돌아올 때 창 크기에 맞게 다시 배치합니다\n- 네트워크 폴더에서 AI 질문: \\\\서버\\공유 탭에서 질문해도 AI가 답합니다. 드라이브 문자로 연결된 공유는 그 문자 경로(Z:\\...)로 전달합니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.8",
+    "notes":  "## 0.3.9\n### 요약\n- 파일·폴더 선택이 Windows 파일 탐색기와 같은 방식으로 바뀌었습니다. 붉은 표시 대신 파란 강조색으로 선택되고, 클릭·빈 곳 클릭으로 바로 해제됩니다\n\n### Changed\n- 클릭: 누른 항목만 선택합니다 (다른 선택은 해제). 빈 곳을 누르면 모두 해제됩니다\n- Ctrl+클릭 하나씩 추가/해제, Shift+클릭 범위 선택, Ctrl+Shift+클릭 범위 추가\n- 사각형 선택: 빈 곳이나 크기·날짜 열에서 끌면 사각형 안 항목이 선택됩니다 (Ctrl을 누르면 토글, 창 밖으로 끌면 자동 스크롤)\n- 키보드: 화살표·PgUp/PgDn·Home/End는 이동한 항목만 선택, Shift+이동은 범위, Ctrl+이동은 선택을 유지한 채 커서만 이동. Ctrl+A, Insert/Space(표시 토글)는 그대로\n- 오른쪽 클릭: 선택 안 된 항목이면 그 항목만 선택, 선택된 항목이면 선택 유지\n- 여러 항목 끌기: 선택된 항목 하나를 끌면 선택 전체가 함께 끌립니다\n- 선택 색은 테마 강조색(파랑), 마우스를 올린 줄은 옅게 표시",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.9",
     "history":  [
+                    {
+                        "version":  "0.3.8",
+                        "published":  "2026-12-03",
+                        "summary":  [
+                                        "탭을 누르거나 새 탭을 열면 바로 그 탭의 파일 목록에서 키보드를 쓸 수 있습니다. 창이 깨져 보이던 문제와 네트워크 폴더에서 AI가 답을 못 하던 문제를 고쳤습니다"
+                                    ]
+                    },
                     {
                         "version":  "0.3.7",
                         "published":  "2026-12-03",
@@ -84,28 +91,19 @@
                                         "쓰는 AI는 설정 → AI 에서 고릅니다: GitHub Copilot, Claude, OpenAI 호환, 로컬 AI(Ollama)",
                                         "대화는 저장되어 나중에 다시 열어 볼 수 있습니다"
                                     ]
-                    },
-                    {
-                        "version":  "0.1.0",
-                        "published":  "2026-12-01",
-                        "summary":  [
-                                        "Total Commander 단축키를 그대로 쓰는 두 패널 파일 관리자 첫 버전",
-                                        "백그라운드 복사·이동 + 대기열, ZIP을 폴더처럼, FTP 연결",
-                                        "파일 찾기, 다중 이름 바꾸기, 폴더 동기화, 빠른 보기"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.8/TotalCommanderCraft-Setup-0.3.8.exe",
-                      "sha256":  "86d427d96a8453f86a548ed93c0cff9e0581aff0ee0acc56ee8f5ebd2c580ff2",
-                      "size":  13362311
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.9/TotalCommanderCraft-Setup-0.3.9.exe",
+                      "sha256":  "035450e19da149154224eb517efbf620e1fea544c41b520f0313496d998a1aed",
+                      "size":  13365032
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.8/totalcommandercraft_0.3.8_amd64.deb",
-                                           "sha256":  "6982a07216584dcadb20d001320af4accebce9d1f33e9b9c9609f4b244f1f920",
-                                           "size":  26130932
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.9/totalcommandercraft_0.3.9_amd64.deb",
+                                           "sha256":  "c27bbb64d9282e53a93e6430932b6ed3a4818a8fa2fd702eb4ddac363f7a5d7a",
+                                           "size":  26128608
                                        }
                   }
 }
