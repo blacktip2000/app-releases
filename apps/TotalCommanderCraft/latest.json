@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.7",
-    "tag":  "TotalCommanderCraft-v0.3.7",
+    "version":  "0.3.8",
+    "tag":  "TotalCommanderCraft-v0.3.8",
     "published":  "2026-12-03",
     "summary":  [
-                    "네트워크 공유(\\\\서버\\공유)를 주소창에 바로 입력해 열 수 있고, 로그인이 필요하면 로그인 창이 뜹니다. 자주 쓰는 공유는 사이드바 \u0027네트워크\u0027에 저장해 바로 갈 수 있습니다"
+                    "탭을 누르거나 새 탭을 열면 바로 그 탭의 파일 목록에서 키보드를 쓸 수 있습니다. 창이 깨져 보이던 문제와 네트워크 폴더에서 AI가 답을 못 하던 문제를 고쳤습니다"
                 ],
-    "notes":  "### 요약\n- 네트워크 공유(\\\\서버\\공유)를 주소창에 바로 입력해 열 수 있고, 로그인이 필요하면 로그인 창이 뜹니다. 자주 쓰는 공유는 사이드바 \u0027네트워크\u0027에 저장해 바로 갈 수 있습니다\n\n### Added\n- 주소창에 네트워크 경로 입력: \\\\192.168.0.10\\공유, \\\\NAS(서버의 공유 목록), smb://서버/공유 모두 됩니다. 한글 키보드의 ₩₩도 그대로 인식합니다\n- 로그인 창: 암호가 필요한 공유를 열면 사용자/암호를 묻고, 원하면 Windows 자격 증명 관리자에 기억합니다\n- 네트워크 드라이브 연결: 사이드바 \u0027네트워크\u0027 → 연결, 드라이브 메뉴(Alt+F1/F2), 메뉴 네트워크 → 네트워크 드라이브 연결. 드라이브 문자(Z: 등)로 연결하고 로그온 때 다시 연결할 수도 있습니다\n- 사이드바 \u0027네트워크\u0027 목록: 연결한 공유를 저장해 한 번 눌러 이동. 오른쪽 클릭으로 다른 사용자로 연결·삭제\n- 네트워크 드라이브 연결 끊기: 메뉴 네트워크 → 연결 끊기\n\n### Changed\n- 공유 맨 위에서 상위 폴더(Backspace)로 가면 그 서버의 공유 목록이 보입니다\n- 드라이브 목록에서 네트워크 드라이브는 네트워크 아이콘과 \\\\서버\\공유 이름으로 보입니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.7",
+    "notes":  "## 0.3.8\n### 요약\n- 탭을 누르거나 새 탭을 열면 바로 그 탭의 파일 목록에서 키보드를 쓸 수 있습니다. 창이 깨져 보이던 문제와 네트워크 폴더에서 AI가 답을 못 하던 문제를 고쳤습니다\n\n### Fixed\n- 탭 포커스: 탭 클릭, + 버튼, 탭 막대 더블클릭, 탭 메뉴(새 탭/탭 닫기) 뒤 파일 목록으로 포커스가 옮겨집니다\n- 창 안쪽이 작게 보이던 문제: 모니터가 꺼졌다 켜지거나, 배율·해상도가 바뀌거나, 최소화에서 돌아올 때 창 크기에 맞게 다시 배치합니다\n- 네트워크 폴더에서 AI 질문: \\\\서버\\공유 탭에서 질문해도 AI가 답합니다. 드라이브 문자로 연결된 공유는 그 문자 경로(Z:\\...)로 전달합니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.8",
     "history":  [
+                    {
+                        "version":  "0.3.7",
+                        "published":  "2026-12-03",
+                        "summary":  [
+                                        "네트워크 공유(\\\\서버\\공유)를 주소창에 바로 입력해 열 수 있고, 로그인이 필요하면 로그인 창이 뜹니다. 자주 쓰는 공유는 사이드바 \u0027네트워크\u0027에 저장해 바로 갈 수 있습니다"
+                                    ]
+                    },
                     {
                         "version":  "0.3.6",
                         "published":  "2026-12-03",
@@ -89,16 +96,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.7/TotalCommanderCraft-Setup-0.3.7.exe",
-                      "sha256":  "3bbb0aad56f455ea0501753b79599a2ac6889a1c3a298a1cf1b76c3a10555081",
-                      "size":  13359658
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.8/TotalCommanderCraft-Setup-0.3.8.exe",
+                      "sha256":  "86d427d96a8453f86a548ed93c0cff9e0581aff0ee0acc56ee8f5ebd2c580ff2",
+                      "size":  13362311
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.7/totalcommandercraft_0.3.7_amd64.deb",
-                                           "sha256":  "0e36e6c14ade40f05f7718ce8630c286f1fe6aa3489d0b5741fc771b7c258bb5",
-                                           "size":  26122512
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.8/totalcommandercraft_0.3.8_amd64.deb",
+                                           "sha256":  "6982a07216584dcadb20d001320af4accebce9d1f33e9b9c9609f4b244f1f920",
+                                           "size":  26130932
                                        }
                   }
 }
