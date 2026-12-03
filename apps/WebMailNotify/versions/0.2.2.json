@@ -1,0 +1,63 @@
+{
+    "schema":  1,
+    "app":  "WebMailNotify",
+    "version":  "0.2.2",
+    "tag":  "WebMailNotify-v0.2.2",
+    "published":  "2026-12-03",
+    "summary":  [
+                    "메인 화면 위쪽의 주소 표시 칸을 없앰",
+                    "웹메일 주소는 설정 → 일반의 \"기본 메일 URL\"에서만 설정 (처음 실행 때 설정 창이 열림)"
+                ],
+    "notes":  "### 요약\n- 메인 화면 위쪽의 주소 표시 칸을 없앰\n- 웹메일 주소는 설정 → 일반의 \"기본 메일 URL\"에서만 설정 (처음 실행 때 설정 창이 열림)\n\n### Changed\n- 첫 실행 주소 입력 창 대신 설정 창(일반)을 열어 기본 메일 URL을 입력받음. 저장하지 않고 닫으면 종료\n- 처음 화면(⌂) 버튼과 사이드바 \"메일 화면\"은 기본 메일 URL로 이동\n\n### 이전 버전 요약\nv0.2.1\n- 새 메일 알림을 누르면 앱 안 메일 화면에서 그 메일을 실제로 클릭한 것처럼 열어 줌\n- 여러 통이면 알림에 메일별 버튼(최대 3개)이 붙어 원하는 메일을 바로 열 수 있음\nv0.2.0\n- 화면을 새로 디자인: 왼쪽 사이드바(확인할 탭과 안읽은 수), 어두운/밝은 테마\n- 처음 실행할 때 웹메일 주소를 입력하고, 메인 화면에서는 주소를 바꿀 수 없음 (설정에서만 변경)\n- 설정 창 추가: 확인할 탭을 자동 감지해서 체크로 고르고 순서 지정\n- 탭이 감지되지 않으면 메일 목록 화면까지 들어간 뒤 설정을 다시 열도록 안내\nv0.1.1\n- 업데이트 창이 본문 전체가 선택된 채로 열리던 문제 수정\n- 메일 주소 입력 전 창 제목에 긴 내부 주소가 보이던 문제 수정",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.2",
+    "history":  [
+                    {
+                        "version":  "0.2.1",
+                        "published":  "2026-12-03",
+                        "summary":  [
+                                        "새 메일 알림을 누르면 앱 안 메일 화면에서 그 메일을 실제로 클릭한 것처럼 열어 줌",
+                                        "여러 통이면 알림에 메일별 버튼(최대 3개)이 붙어 원하는 메일을 바로 열 수 있음"
+                                    ]
+                    },
+                    {
+                        "version":  "0.2.0",
+                        "published":  "2026-12-03",
+                        "summary":  [
+                                        "화면을 새로 디자인: 왼쪽 사이드바(확인할 탭과 안읽은 수), 어두운/밝은 테마",
+                                        "처음 실행할 때 웹메일 주소를 입력하고, 메인 화면에서는 주소를 바꿀 수 없음 (설정에서만 변경)",
+                                        "설정 창 추가: 확인할 탭을 자동 감지해서 체크로 고르고 순서 지정",
+                                        "탭이 감지되지 않으면 메일 목록 화면까지 들어간 뒤 설정을 다시 열도록 안내"
+                                    ]
+                    },
+                    {
+                        "version":  "0.1.1",
+                        "published":  "2026-12-03",
+                        "summary":  [
+                                        "업데이트 창이 본문 전체가 선택된 채로 열리던 문제 수정",
+                                        "메일 주소 입력 전 창 제목에 긴 내부 주소가 보이던 문제 수정"
+                                    ]
+                    },
+                    {
+                        "version":  "0.1.0",
+                        "published":  "2026-12-03",
+                        "summary":  [
+                                        "WebMailNotify 첫 릴리스: 웹메일 새 메일 알림 (이전 이름 WebMailChecker)",
+                                        "지정한 왼쪽 메일함 탭을 주기마다 차례로 새로고침, 모두 끝난 뒤 윈도우 알림",
+                                        "설치 프로그램, Windows 시작 시 자동 실행, 확인 주기 메뉴",
+                                        "자동 업데이트(app-releases)"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.2/WebMailNotify-Setup-0.2.2.exe",
+                      "sha256":  "603263db1448df54f13aea9e5dbcb58bc545c3c3c193ccccde67a9e3a7e677a9",
+                      "size":  68856938
+                  },
+    "installers":  {
+                       "windows-x64":  {
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.2/WebMailNotify-Setup-0.2.2.exe",
+                                           "sha256":  "603263db1448df54f13aea9e5dbcb58bc545c3c3c193ccccde67a9e3a7e677a9",
+                                           "size":  68856938
+                                       }
+                   }
+}
