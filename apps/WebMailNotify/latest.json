@@ -1,16 +1,24 @@
 {
     "schema":  1,
     "app":  "WebMailNotify",
-    "version":  "0.2.4",
-    "tag":  "WebMailNotify-v0.2.4",
-    "published":  "2026-12-04",
+    "version":  "0.2.5",
+    "tag":  "WebMailNotify-v0.2.5",
+    "published":  "2026-12-07",
     "summary":  [
-                    "업데이트 확인 주기를 1분 / 5분 / 10분 / 30분 중에서 고르도록 변경 (기본 30분)",
-                    "업데이트 안내 창을 \"나중에\"로 닫으면 같은 버전은 3시간 동안 다시 띄우지 않음"
+                    "앱 창을 보고 있는 동안(맨 앞에 떠 있고 최소화·트레이 아님)에는 자동 새로고침을 하지 않음",
+                    "다른 창으로 옮기거나 창을 내리면 1분 안에 다시 확인"
                 ],
-    "notes":  "### 요약\n- 업데이트 확인 주기를 1분 / 5분 / 10분 / 30분 중에서 고르도록 변경 (기본 30분)\n- 업데이트 안내 창을 \"나중에\"로 닫으면 같은 버전은 3시간 동안 다시 띄우지 않음\n\n### Changed\n- 업데이트 확인 주기 설정을 분 단위로 변경(UpdateCheckMin). 이전 설정값(시간 단위)은 쓰지 않고 기본 30분으로 시작\n- 자동 확인 때 안내 창이 이미 열려 있으면 앞으로 끌어오지 않음\n\n### 이전 버전 요약\nv0.2.3\n- 새 버전 확인 주기를 설정 → 업데이트에서 고를 수 있음 (1시간 / 6시간 / 12시간 / 하루 / 일주일, 기본 6시간)\nv0.2.2\n- 메인 화면 위쪽의 주소 표시 칸을 없앰\n- 웹메일 주소는 설정 → 일반의 \"기본 메일 URL\"에서만 설정 (처음 실행 때 설정 창이 열림)\nv0.2.1\n- 새 메일 알림을 누르면 앱 안 메일 화면에서 그 메일을 실제로 클릭한 것처럼 열어 줌\n- 여러 통이면 알림에 메일별 버튼(최대 3개)이 붙어 원하는 메일을 바로 열 수 있음",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.4",
+    "notes":  "### 요약\n- 앱 창을 보고 있는 동안(맨 앞에 떠 있고 최소화·트레이 아님)에는 자동 새로고침을 하지 않음\n- 다른 창으로 옮기거나 창을 내리면 1분 안에 다시 확인\n\n### Added\n- 설정 → 알림 \"창을 보고 있으면 자동 확인 안 함\" (PauseWhileViewing, 기본 켜짐). \"지금 확인\"은 그대로 동작\n- 창을 띄워 둔 채 5분 넘게 키보드·마우스 입력이 없으면 자리를 비운 것으로 보고 확인 (ViewingIdleSec, 0이면 항상 건너뜀)\n\n### 이전 버전 요약\nv0.2.4\n- 업데이트 확인 주기를 1분 / 5분 / 10분 / 30분 중에서 고르도록 변경 (기본 30분)\n- 업데이트 안내 창을 \"나중에\"로 닫으면 같은 버전은 3시간 동안 다시 띄우지 않음\nv0.2.3\n- 새 버전 확인 주기를 설정 → 업데이트에서 고를 수 있음 (1시간 / 6시간 / 12시간 / 하루 / 일주일, 기본 6시간)\nv0.2.2\n- 메인 화면 위쪽의 주소 표시 칸을 없앰\n- 웹메일 주소는 설정 → 일반의 \"기본 메일 URL\"에서만 설정 (처음 실행 때 설정 창이 열림)",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.5",
     "history":  [
+                    {
+                        "version":  "0.2.4",
+                        "published":  "2026-12-04",
+                        "summary":  [
+                                        "업데이트 확인 주기를 1분 / 5분 / 10분 / 30분 중에서 고르도록 변경 (기본 30분)",
+                                        "업데이트 안내 창을 \"나중에\"로 닫으면 같은 버전은 3시간 동안 다시 띄우지 않음"
+                                    ]
+                    },
                     {
                         "version":  "0.2.3",
                         "published":  "2026-12-03",
@@ -64,15 +72,15 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.4/WebMailNotify-Setup-0.2.4.exe",
-                      "sha256":  "a96a24d0737d0c734b5a5fae63e847307a15fe2559479ed52dc5135be108466d",
-                      "size":  68857970
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.5/WebMailNotify-Setup-0.2.5.exe",
+                      "sha256":  "fd3a281a852cdbaca7d32df7228c726f50dd94c508037fd3880ce3acfda5677e",
+                      "size":  68859146
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.4/WebMailNotify-Setup-0.2.4.exe",
-                                           "sha256":  "a96a24d0737d0c734b5a5fae63e847307a15fe2559479ed52dc5135be108466d",
-                                           "size":  68857970
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.5/WebMailNotify-Setup-0.2.5.exe",
+                                           "sha256":  "fd3a281a852cdbaca7d32df7228c726f50dd94c508037fd3880ce3acfda5677e",
+                                           "size":  68859146
                                        }
                    }
 }
