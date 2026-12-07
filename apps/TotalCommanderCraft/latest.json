@@ -1,16 +1,24 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.10",
-    "tag":  "TotalCommanderCraft-v0.3.10",
+    "version":  "0.3.11",
+    "tag":  "TotalCommanderCraft-v0.3.11",
     "published":  "2026-12-07",
     "summary":  [
-                    "Space(또는 Insert)로 여러 파일을 골라 선택할 수 있습니다 (설정 → 동작에서 켜고 끔)",
-                    "빠른 검색에서 한글 첫 글자가 영문으로 들어가던 문제를 고쳤고, 이름 가운데·뒷부분 글자로도 찾습니다"
+                    "빠른 검색에서 한글이 입력되지 않던 문제를 고쳤습니다",
+                    "빠른 검색에 글자를 치면 바로 일치하는 파일·폴더만 보입니다"
                 ],
-    "notes":  "## 0.3.10\n### 요약\n- Space(또는 Insert)로 여러 파일을 골라 선택할 수 있습니다 (설정 → 동작에서 켜고 끔)\n- 빠른 검색에서 한글 첫 글자가 영문으로 들어가던 문제를 고쳤고, 이름 가운데·뒷부분 글자로도 찾습니다\n\n### Added\n- Space·Insert 여러 개 선택 (TC 방식, 기본 켬): Space로 표시한 뒤에는 화살표로 움직여도 선택이 유지됩니다. 처음 누르는 Space는 커서를 따라 선택된 줄을 풀지 않고 그대로 표시합니다. 같은 줄에서 다시 누르면 해제. 클릭하거나 표시를 모두 풀면 탐색기 방식으로 돌아갑니다. 설정 → 동작의 \u0027Space·Insert로 여러 개 선택\u0027에서 끌 수 있습니다\n\n### Fixed\n- 빠른 검색 한글 입력: 목록에서 한글을 치면 첫 글자가 영문(예: ㄱ → r)으로 들어가던 문제. 첫 글자부터 한글로 조합되고, 조합 중인 글자로도 바로 찾습니다\n- 빠른 검색 일치 방식: 이름 앞부분이 맞는 항목을 먼저 찾고, 없으면 이름 가운데·뒷부분이 맞는 항목을 찾습니다. 위/아래 화살표로 다음·이전 일치 항목으로 이동\n- 빠른 필터(Ctrl+S): 공백이 들어간 검색어가 제대로 걸러지지 않던 문제\n- 빠른 검색 중 Del·Home·Ctrl+V 같은 편집 키가 파일 삭제 등 단축키로 가지 않도록",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.10",
+    "notes":  "## 0.3.11\n### 요약\n- 빠른 검색에서 한글이 입력되지 않던 문제를 고쳤습니다\n- 빠른 검색에 글자를 치면 바로 일치하는 파일·폴더만 보입니다\n\n### Fixed\n- 빠른 검색 한글 입력: 0.3.10에서 영문만 입력되던 문제. 커서가 움직일 때마다 Qt 목록이 입력기(IME)를 꺼 버리던 것을 다시 켜도록 고쳤습니다\n\n### Changed\n- 입력 즉시 필터: 목록에서 글자를 치면 이름 어디든 그 글자가 들어간 파일·폴더만 남습니다 (설정 → 동작에서 끄면 예전처럼 커서만 이동)\n- 걸러진 상태에서 위/아래·PgUp/PgDn으로 이동, Enter로 열기, Esc로 필터를 풀면 커서는 보던 항목에 그대로 있습니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.11",
     "history":  [
+                    {
+                        "version":  "0.3.10",
+                        "published":  "2026-12-07",
+                        "summary":  [
+                                        "Space(또는 Insert)로 여러 파일을 골라 선택할 수 있습니다 (설정 → 동작에서 켜고 끔)",
+                                        "빠른 검색에서 한글 첫 글자가 영문으로 들어가던 문제를 고쳤고, 이름 가운데·뒷부분 글자로도 찾습니다"
+                                    ]
+                    },
                     {
                         "version":  "0.3.9",
                         "published":  "2026-12-03",
@@ -81,28 +89,19 @@
                                         "열 너비는 패널마다 따로 저장되고, 열이 화면 밖으로 끌려 나가지 않습니다",
                                         "폴더 대괄호 표시 옵션, 마우스 뒤로/앞으로 단추, AI 답변 Ctrl+C 복사"
                                     ]
-                    },
-                    {
-                        "version":  "0.3.0",
-                        "published":  "2026-12-01",
-                        "summary":  [
-                                        "오른쪽 클릭 메뉴가 Windows 탐색기 메뉴와 같아졌습니다 (연결 프로그램, 보내기, 7-Zip 같은 셸 확장 포함). 설정에서 앱 메뉴로 바꿀 수 있습니다",
-                                        "파일 목록 열 너비를 끌어서 바꿀 수 있고, 이름 열이 남는 폭을 모두 씁니다",
-                                        "패널이 좁거나 AI 도우미를 열어도 파일 이름이 잘 보입니다"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.10/TotalCommanderCraft-Setup-0.3.10.exe",
-                      "sha256":  "432316cc16b69e63afad2f68e7fd7be7ee050fa92704749cfde4f7ff127af2a5",
-                      "size":  13368901
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.11/TotalCommanderCraft-Setup-0.3.11.exe",
+                      "sha256":  "1294f272d03e035961c41125f7d3e28bf818ca774616500e99c8c9c35d2c1fba",
+                      "size":  13369541
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.10/totalcommandercraft_0.3.10_amd64.deb",
-                                           "sha256":  "f967cae8b183cebf3a848333e03899e23b44512de560c22105bbd881eabb0e66",
-                                           "size":  26130124
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.11/totalcommandercraft_0.3.11_amd64.deb",
+                                           "sha256":  "b0e3aef3f2a0e79f4d523a213ddeb165be5bff88f91fd657d58dbf26f762b019",
+                                           "size":  26130592
                                        }
                   }
 }
