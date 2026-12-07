@@ -1,15 +1,23 @@
 {
     "schema":  1,
     "app":  "WebMailNotify",
-    "version":  "0.2.9",
-    "tag":  "WebMailNotify-v0.2.9",
+    "version":  "0.2.10",
+    "tag":  "WebMailNotify-v0.2.10",
     "published":  "2026-12-07",
     "summary":  [
-                    "안읽은 수는 탭 이름 맨 끝의 \"(숫자)\"만 읽음. 없으면 0"
+                    "메일 화면의 \"닫기\"를 누르면 빈 화면이 뜨던 문제 수정",
+                    "창을 닫아 트레이로 보냈거나 최소화했다가 다시 열 때도 빈 화면이면 다시 그리거나 새로고침"
                 ],
-    "notes":  "### 요약\n- 안읽은 수는 탭 이름 맨 끝의 \"(숫자)\"만 읽음. 없으면 0\n\n### Changed\n- 괄호 중간 숫자, 이름 뒤 숫자 등 다른 해석을 없앰 (\"받은편지함 3\"은 0, \"받은편지함 (12)\"는 12)\n- \"(1)\"이 이름 옆 요소에 따로 있어도 읽음\n\n### 이전 버전 요약\nv0.2.8\n- 탭 이름 앞의 번호(\"01_Confluence\"의 01)를 안읽은 수로 잘못 읽어 (1)이 남던 문제 수정\n- 이미 저장된 탭 이름도 실제 이름(번호 포함)으로 자동으로 바로잡음\nv0.2.7\n- 메일을 다 읽었는데도 왼쪽 탭에 (1) 같은 숫자가 남던 문제 수정\n- 안읽은 수는 저장하지 않으며, 앱을 다시 켜거나 페이지를 새로 불러오면 빈 상태에서 새로 읽음\nv0.2.6\n- 마우스 4번(뒤로)·5번(앞으로) 버튼으로 메일 화면을 뒤로/앞으로 이동\n- 직접 탭을 눌러 목록이 바뀌어도 사이드바·트레이의 안읽은 수가 따라 바뀜\n- 창이 다른 앱 아래에 오래 있다가 다시 앞으로 올 때 메일 화면이 비어 보이던 문제 수정\n- 가끔 갱신이 멈추던 원인(가려진 창의 페이지 타이머 지연, 메일 화면 프로세스 종료, 다른 페이지에 머묾) 대응",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.9",
+    "notes":  "### 요약\n- 메일 화면의 \"닫기\"를 누르면 빈 화면이 뜨던 문제 수정\n- 창을 닫아 트레이로 보냈거나 최소화했다가 다시 열 때도 빈 화면이면 다시 그리거나 새로고침\n\n### Fixed\n- 메일 화면 안에서 창 닫기(window.close)를 요청하면 이전 화면으로 돌아감 (이전 화면이 없으면 기본 메일 URL)\n- 메일 화면이 빈 페이지(about:blank)로 바뀌면 기본 메일 URL로 돌아감\n- 트레이에서 열기·최소화에서 복원할 때마다 메일 화면이 살아 있는지 확인 (전에는 2분 넘게 비활성이었을 때만)\n\n### 이전 버전 요약\nv0.2.9\n- 안읽은 수는 탭 이름 맨 끝의 \"(숫자)\"만 읽음. 없으면 0\nv0.2.8\n- 탭 이름 앞의 번호(\"01_Confluence\"의 01)를 안읽은 수로 잘못 읽어 (1)이 남던 문제 수정\n- 이미 저장된 탭 이름도 실제 이름(번호 포함)으로 자동으로 바로잡음\nv0.2.7\n- 메일을 다 읽었는데도 왼쪽 탭에 (1) 같은 숫자가 남던 문제 수정\n- 안읽은 수는 저장하지 않으며, 앱을 다시 켜거나 페이지를 새로 불러오면 빈 상태에서 새로 읽음",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.10",
     "history":  [
+                    {
+                        "version":  "0.2.9",
+                        "published":  "2026-12-07",
+                        "summary":  [
+                                        "안읽은 수는 탭 이름 맨 끝의 \"(숫자)\"만 읽음. 없으면 0"
+                                    ]
+                    },
                     {
                         "version":  "0.2.8",
                         "published":  "2026-12-07",
@@ -84,26 +92,18 @@
                                         "설정 창 추가: 확인할 탭을 자동 감지해서 체크로 고르고 순서 지정",
                                         "탭이 감지되지 않으면 메일 목록 화면까지 들어간 뒤 설정을 다시 열도록 안내"
                                     ]
-                    },
-                    {
-                        "version":  "0.1.1",
-                        "published":  "2026-12-03",
-                        "summary":  [
-                                        "업데이트 창이 본문 전체가 선택된 채로 열리던 문제 수정",
-                                        "메일 주소 입력 전 창 제목에 긴 내부 주소가 보이던 문제 수정"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.9/WebMailNotify-Setup-0.2.9.exe",
-                      "sha256":  "7c14875ca6685a70496474e872e20fd91d4a3197ed6225313db72adf24235e02",
-                      "size":  68867339
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.10/WebMailNotify-Setup-0.2.10.exe",
+                      "sha256":  "4467e598cc2a5ffb0b48740b2a04de28d986a67faa8a802ee5bf05364cd04bbc",
+                      "size":  68868617
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.9/WebMailNotify-Setup-0.2.9.exe",
-                                           "sha256":  "7c14875ca6685a70496474e872e20fd91d4a3197ed6225313db72adf24235e02",
-                                           "size":  68867339
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.10/WebMailNotify-Setup-0.2.10.exe",
+                                           "sha256":  "4467e598cc2a5ffb0b48740b2a04de28d986a67faa8a802ee5bf05364cd04bbc",
+                                           "size":  68868617
                                        }
                    }
 }
