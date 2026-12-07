@@ -1,16 +1,24 @@
 {
     "schema":  1,
     "app":  "WebMailNotify",
-    "version":  "0.2.12",
-    "tag":  "WebMailNotify-v0.2.12",
+    "version":  "0.2.13",
+    "tag":  "WebMailNotify-v0.2.13",
     "published":  "2026-12-07",
     "summary":  [
-                    "앱 업데이트는 앱을 실행할 때 한 번만 확인 (실행 중 주기 확인 없앰)",
-                    "메일 확인 주기는 그대로"
+                    "전체 화면으로 본 메일을 오른쪽 위 닫기로 닫았을 때 빈 화면이 뜨던 문제 수정",
+                    "메일 화면이 비면 몇 초 안에 기본 메일 URL로 자동 복구"
                 ],
-    "notes":  "### 요약\n- 앱 업데이트는 앱을 실행할 때 한 번만 확인 (실행 중 주기 확인 없앰)\n- 메일 확인 주기는 그대로\n\n### Changed\n- 설정 → 업데이트의 \"업데이트 확인 주기\"를 없앰. 실행 중에는 \"업데이트 확인\"을 누를 때만 확인\n\n### 이전 버전 요약\nv0.2.11\n- 왼쪽 사이드바를 접은 상태에서도 확인할 탭마다 안읽은 메일 수를 아이콘 오른쪽 위에 작은 배지로 표시\nv0.2.10\n- 메일 화면의 \"닫기\"를 누르면 빈 화면이 뜨던 문제 수정\n- 창을 닫아 트레이로 보냈거나 최소화했다가 다시 열 때도 빈 화면이면 다시 그리거나 새로고침\nv0.2.9\n- 안읽은 수는 탭 이름 맨 끝의 \"(숫자)\"만 읽음. 없으면 0",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.12",
+    "notes":  "### 요약\n- 전체 화면으로 본 메일을 오른쪽 위 닫기로 닫았을 때 빈 화면이 뜨던 문제 수정\n- 메일 화면이 비면 몇 초 안에 기본 메일 URL로 자동 복구\n\n### Fixed\n- 메일 화면의 닫기(window.close)를 받으면 뒤로 가기 대신 기본 메일 URL로 이동. 뒤로 가기가 프레임 기록을 거슬러 빈 프레임(about:blank)으로 가면서 최상위 주소는 메일 그대로라 0.2.10의 빈 페이지 검사에 걸리지 않던 것이 원인\n- 웹메일 전체 화면(requestFullscreen)을 끄면 0.5초 뒤 화면을 다시 그리고 빈 화면인지 검사\n- 창이 보일 때 3초마다 보이는 프레임까지 포함해 글자·그림·입력 칸이 하나도 없는지 검사하고, 연속 2번(약 6초) 비어 있으면 기본 메일 URL로 이동 (30초에 한 번까지, 로그인 화면 등 메일 주소가 아니거나 확인·페이지 이동 중이면 건너뜀)\n- 영역 로그에 \"화면 내용\"(보이는 글자 수, 보이는 그림·입력 수, 보이는 프레임 수) 줄 추가\n\n### 이전 버전 요약\nv0.2.12\n- 앱 업데이트는 앱을 실행할 때 한 번만 확인 (실행 중 주기 확인 없앰)\n- 메일 확인 주기는 그대로\nv0.2.11\n- 왼쪽 사이드바를 접은 상태에서도 확인할 탭마다 안읽은 메일 수를 아이콘 오른쪽 위에 작은 배지로 표시\nv0.2.10\n- 메일 화면의 \"닫기\"를 누르면 빈 화면이 뜨던 문제 수정\n- 창을 닫아 트레이로 보냈거나 최소화했다가 다시 열 때도 빈 화면이면 다시 그리거나 새로고침",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.13",
     "history":  [
+                    {
+                        "version":  "0.2.12",
+                        "published":  "2026-12-07",
+                        "summary":  [
+                                        "앱 업데이트는 앱을 실행할 때 한 번만 확인 (실행 중 주기 확인 없앰)",
+                                        "메일 확인 주기는 그대로"
+                                    ]
+                    },
                     {
                         "version":  "0.2.11",
                         "published":  "2026-12-07",
@@ -81,26 +89,18 @@
                         "summary":  [
                                         "새 버전 확인 주기를 설정 → 업데이트에서 고를 수 있음 (1시간 / 6시간 / 12시간 / 하루 / 일주일, 기본 6시간)"
                                     ]
-                    },
-                    {
-                        "version":  "0.2.2",
-                        "published":  "2026-12-03",
-                        "summary":  [
-                                        "메인 화면 위쪽의 주소 표시 칸을 없앰",
-                                        "웹메일 주소는 설정 → 일반의 \"기본 메일 URL\"에서만 설정 (처음 실행 때 설정 창이 열림)"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.12/WebMailNotify-Setup-0.2.12.exe",
-                      "sha256":  "fe7df16bc57a704c47f3cf96a9e7ee653ec84bb17a81d61bcafccba0eaeb5594",
-                      "size":  68868656
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.13/WebMailNotify-Setup-0.2.13.exe",
+                      "sha256":  "d90f11eddc8b726688b18149ac0c5a58e7cfad8cfc29287412571d5a27f30187",
+                      "size":  68870027
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.12/WebMailNotify-Setup-0.2.12.exe",
-                                           "sha256":  "fe7df16bc57a704c47f3cf96a9e7ee653ec84bb17a81d61bcafccba0eaeb5594",
-                                           "size":  68868656
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.13/WebMailNotify-Setup-0.2.13.exe",
+                                           "sha256":  "d90f11eddc8b726688b18149ac0c5a58e7cfad8cfc29287412571d5a27f30187",
+                                           "size":  68870027
                                        }
                    }
 }
