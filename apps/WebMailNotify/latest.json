@@ -1,15 +1,23 @@
 {
     "schema":  1,
     "app":  "WebMailNotify",
-    "version":  "0.2.11",
-    "tag":  "WebMailNotify-v0.2.11",
+    "version":  "0.2.12",
+    "tag":  "WebMailNotify-v0.2.12",
     "published":  "2026-12-07",
     "summary":  [
-                    "왼쪽 사이드바를 접은 상태에서도 확인할 탭마다 안읽은 메일 수를 아이콘 오른쪽 위에 작은 배지로 표시"
+                    "앱 업데이트는 앱을 실행할 때 한 번만 확인 (실행 중 주기 확인 없앰)",
+                    "메일 확인 주기는 그대로"
                 ],
-    "notes":  "### 요약\n- 왼쪽 사이드바를 접은 상태에서도 확인할 탭마다 안읽은 메일 수를 아이콘 오른쪽 위에 작은 배지로 표시\n\n### Changed\n- 접힌 사이드바의 탭 아이콘에 숫자 배지 (0이면 표시하지 않음, 1000 이상은 999+)\n\n### 이전 버전 요약\nv0.2.10\n- 메일 화면의 \"닫기\"를 누르면 빈 화면이 뜨던 문제 수정\n- 창을 닫아 트레이로 보냈거나 최소화했다가 다시 열 때도 빈 화면이면 다시 그리거나 새로고침\nv0.2.9\n- 안읽은 수는 탭 이름 맨 끝의 \"(숫자)\"만 읽음. 없으면 0\nv0.2.8\n- 탭 이름 앞의 번호(\"01_Confluence\"의 01)를 안읽은 수로 잘못 읽어 (1)이 남던 문제 수정\n- 이미 저장된 탭 이름도 실제 이름(번호 포함)으로 자동으로 바로잡음",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.11",
+    "notes":  "### 요약\n- 앱 업데이트는 앱을 실행할 때 한 번만 확인 (실행 중 주기 확인 없앰)\n- 메일 확인 주기는 그대로\n\n### Changed\n- 설정 → 업데이트의 \"업데이트 확인 주기\"를 없앰. 실행 중에는 \"업데이트 확인\"을 누를 때만 확인\n\n### 이전 버전 요약\nv0.2.11\n- 왼쪽 사이드바를 접은 상태에서도 확인할 탭마다 안읽은 메일 수를 아이콘 오른쪽 위에 작은 배지로 표시\nv0.2.10\n- 메일 화면의 \"닫기\"를 누르면 빈 화면이 뜨던 문제 수정\n- 창을 닫아 트레이로 보냈거나 최소화했다가 다시 열 때도 빈 화면이면 다시 그리거나 새로고침\nv0.2.9\n- 안읽은 수는 탭 이름 맨 끝의 \"(숫자)\"만 읽음. 없으면 0",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/WebMailNotify-v0.2.12",
     "history":  [
+                    {
+                        "version":  "0.2.11",
+                        "published":  "2026-12-07",
+                        "summary":  [
+                                        "왼쪽 사이드바를 접은 상태에서도 확인할 탭마다 안읽은 메일 수를 아이콘 오른쪽 위에 작은 배지로 표시"
+                                    ]
+                    },
                     {
                         "version":  "0.2.10",
                         "published":  "2026-12-07",
@@ -81,26 +89,18 @@
                                         "메인 화면 위쪽의 주소 표시 칸을 없앰",
                                         "웹메일 주소는 설정 → 일반의 \"기본 메일 URL\"에서만 설정 (처음 실행 때 설정 창이 열림)"
                                     ]
-                    },
-                    {
-                        "version":  "0.2.1",
-                        "published":  "2026-12-03",
-                        "summary":  [
-                                        "새 메일 알림을 누르면 앱 안 메일 화면에서 그 메일을 실제로 클릭한 것처럼 열어 줌",
-                                        "여러 통이면 알림에 메일별 버튼(최대 3개)이 붙어 원하는 메일을 바로 열 수 있음"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.11/WebMailNotify-Setup-0.2.11.exe",
-                      "sha256":  "b2201c41cacb7a38fc0d17323866ab3f4e5df2641e2d21d64ab9c49ca8afddf9",
-                      "size":  68867939
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.12/WebMailNotify-Setup-0.2.12.exe",
+                      "sha256":  "fe7df16bc57a704c47f3cf96a9e7ee653ec84bb17a81d61bcafccba0eaeb5594",
+                      "size":  68868656
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.11/WebMailNotify-Setup-0.2.11.exe",
-                                           "sha256":  "b2201c41cacb7a38fc0d17323866ab3f4e5df2641e2d21d64ab9c49ca8afddf9",
-                                           "size":  68867939
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/WebMailNotify-v0.2.12/WebMailNotify-Setup-0.2.12.exe",
+                                           "sha256":  "fe7df16bc57a704c47f3cf96a9e7ee653ec84bb17a81d61bcafccba0eaeb5594",
+                                           "size":  68868656
                                        }
                    }
 }
