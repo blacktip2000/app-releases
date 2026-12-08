@@ -1,0 +1,34 @@
+{
+    "schema":  1,
+    "app":  "DownloadManager",
+    "version":  "0.2.2",
+    "tag":  "DownloadManager-v0.2.2",
+    "published":  "2026-12-08",
+    "summary":  [
+                    "다운로드할 때 뜨는 저장 위치 창이 브라우저 등 다른 창 아래에 숨던 문제를 고쳤습니다. 이제 맨 앞에 뜹니다.",
+                    "시크릿 창의 다운로드도 앱이 받습니다(확장 설정에서 \"시크릿 모드에서 허용\"을 켜야 함)."
+                ],
+    "notes":  "### 요약\n- 다운로드할 때 뜨는 저장 위치 창이 브라우저 등 다른 창 아래에 숨던 문제를 고쳤습니다. 이제 맨 앞에 뜹니다.\n- 시크릿 창의 다운로드도 앱이 받습니다(확장 설정에서 \"시크릿 모드에서 허용\"을 켜야 함).\n\n### Fixed\n- 다운로드 추가(저장 위치) 창이 다른 창 뒤에 가려지지 않도록 맨 앞으로 올림. 그래도 Windows 가 막으면 작업 표시줄 아이콘이 깜빡임\n- \"찾기…\" 폴더 선택 창이 메인 창 아래로 숨지 않음\n\n### Changed\n- 브라우저 연동: 시크릿 창의 다운로드도 가져옴. 쿠키는 시크릿 창의 쿠키 저장소에서 읽음. 우클릭 \"DownloadManager로 받기\"도 시크릿 탭이면 시크릿 쿠키 사용\n\n### 이전 버전 요약\nv0.2.1\n- 브라우저에서는 열리는데 앱에서는 \"Connection was reset\" 으로 시작조차 못 하던 사이트도 받습니다. 회선이 사이트 이름을 보고 연결을 끊는 경우, 그 사이트만 사이트 이름을 암호화(ECH)해서 다시 연결합니다.",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.2.2",
+    "history":  [
+                    {
+                        "version":  "0.2.1",
+                        "published":  "2026-12-06",
+                        "summary":  [
+                                        "브라우저에서는 열리는데 앱에서는 \"Connection was reset\" 으로 시작조차 못 하던 사이트도 받습니다. 회선이 사이트 이름을 보고 연결을 끊는 경우, 그 사이트만 사이트 이름을 암호화(ECH)해서 다시 연결합니다."
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.2/DownloadManager-Setup-0.2.2.exe",
+                      "sha256":  "9723801e2d846cdb1da018bd327cd19d6e46957ea465e6b305974d3eb314548a",
+                      "size":  4059046
+                  },
+    "installers":  {
+                       "windows-x64":  {
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.2/DownloadManager-Setup-0.2.2.exe",
+                                           "sha256":  "9723801e2d846cdb1da018bd327cd19d6e46957ea465e6b305974d3eb314548a",
+                                           "size":  4059046
+                                       }
+                   }
+}
