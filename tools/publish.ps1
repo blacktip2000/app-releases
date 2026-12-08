@@ -1,6 +1,7 @@
 # Publish an app installer to blacktip2000/app-releases and update apps/<App>/latest.json
 # Usage: powershell -ExecutionPolicy Bypass -File tools\publish.ps1 -App CCCAN -Version 0.3.0 -Installer path\to\Setup.exe -NotesFile notes.md
 #        [-LinuxX64 path\to\cccan_0.3.0_amd64.deb] [-LinuxArm64 path\to\cccan_0.3.0_arm64.deb]
+#        [-MacUniversal path\to\CCCAN-0.3.0-macos-universal.dmg]   (platform key macos-universal)
 #
 # Notes file (UTF-8 markdown). Optional summary section at the top, shown first in the app's update dialog:
 #   ### <summary heading: Korean "yoyak" (U+C694 U+C57D) or "Summary">
@@ -20,6 +21,7 @@ param(
     [int]$HistoryCount = 10,
     [string]$LinuxX64 = "",
     [string]$LinuxArm64 = "",
+    [string]$MacUniversal = "",
     [switch]$ManifestOnly  # rebuild manifest for an already released version (no new release / asset)
 )
 $ErrorActionPreference = "Continue"  # native tools write warnings to stderr; check $LASTEXITCODE instead
@@ -66,6 +68,12 @@ foreach ($p in @(@("linux-x64", $LinuxX64), @("linux-arm64", $LinuxArm64))) {
         if ($f.Name -notmatch '^[A-Za-z0-9._+-]+\.deb$') { throw "linux package name must be *.deb: $($f.Name)" }
         $assets[$p[0]] = $f
     }
+}
+if ($MacUniversal) {
+    if (-not (Test-Path $MacUniversal)) { throw "package not found: $MacUniversal" }
+    $f = Get-Item $MacUniversal
+    if ($f.Name -notmatch '^[A-Za-z0-9._+-]+\.dmg$') { throw "mac package name must be *.dmg: $($f.Name)" }
+    $assets["macos-universal"] = $f
 }
 $notesMd = [IO.File]::ReadAllText((Resolve-Path $NotesFile), [Text.Encoding]::UTF8)
 $summary = Get-Summary $notesMd
