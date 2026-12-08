@@ -1,15 +1,23 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.12",
-    "tag":  "TotalCommanderCraft-v0.3.12",
-    "published":  "2026-12-07",
+    "version":  "0.3.13",
+    "tag":  "TotalCommanderCraft-v0.3.13",
+    "published":  "2026-12-08",
     "summary":  [
-                    "TotalCommanderCraft를 하나만 띄우는 옵션이 생겼습니다 (기본 켬)"
+                    "하위 폴더에 들어갔다가 돌아오면 보던 위치가 그대로 남습니다",
+                    "열 머리글 정렬을 폴더마다 따로 기억합니다"
                 ],
-    "notes":  "## 0.3.12\n### 요약\n- TotalCommanderCraft를 하나만 띄우는 옵션이 생겼습니다 (기본 켬)\n\n### Added\n- 프로그램 하나만 실행: 이미 열려 있을 때 다시 실행하면 새 창 대신 열려 있는 창이 앞으로 나옵니다. 명령줄이나 바로 가기로 넘긴 경로는 그 창에서 엽니다. 설정 → 동작에서 끄면 예전처럼 여러 개 띄울 수 있습니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.12",
+    "notes":  "## 0.3.13\n### 요약\n- 하위 폴더에 들어갔다가 돌아오면 보던 위치가 그대로 남습니다\n- 열 머리글 정렬을 폴더마다 따로 기억합니다\n\n### Changed\n- 보던 위치 복원: 뒤로·앞으로(Alt+←/→, 마우스 뒤로 버튼)나 상위 폴더(Backspace, ..)로 돌아오면 맨 위로 튀지 않고 떠날 때의 스크롤 위치와 커서 항목으로 돌아갑니다. 상위 폴더로 올라가면 방금 나온 폴더에 커서가 놓입니다\n- 폴더별 정렬: 머리글을 눌러 바꾼 정렬(이름·확장자·크기·날짜, 오름/내림)이 그 폴더에만 적용되고 다음에 다시 열어도 유지됩니다. 기록이 없는 폴더는 이름 오름차순으로 열립니다. 이름 오름차순으로 되돌리면 그 폴더의 기록은 지워집니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.13",
     "history":  [
+                    {
+                        "version":  "0.3.12",
+                        "published":  "2026-12-07",
+                        "summary":  [
+                                        "TotalCommanderCraft를 하나만 띄우는 옵션이 생겼습니다 (기본 켬)"
+                                    ]
+                    },
                     {
                         "version":  "0.3.11",
                         "published":  "2026-12-07",
@@ -75,28 +83,19 @@
                                         "끌지 않았는데 엉뚱한 폴더가 끌려서 복사되던 문제를 고쳤습니다",
                                         "끌어 놓아 복사·이동할 때 확인 창이 나옵니다 (TC 기본값과 같음, 설정에서 끌 수 있음)"
                                     ]
-                    },
-                    {
-                        "version":  "0.3.2",
-                        "published":  "2026-12-01",
-                        "summary":  [
-                                        "AI 도우미가 파일 목록을 보여 줄 때 모든 파일을 선택(표시)해 두지 않습니다. 그래서 목록에서 Del이나 F5를 누르면 커서에 있는 항목만 대상이 됩니다",
-                                        "AI 채팅의 중간 과정(도구 호출·결과)은 \"▸ 작업 과정 · N단계\"로 접혀 보이고, 누르면 펼쳐집니다",
-                                        "도구 결과 줄(\"→ 왼쪽 패널에 …\")이 두 번씩 나오던 문제를 고쳤습니다"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.12/TotalCommanderCraft-Setup-0.3.12.exe",
-                      "sha256":  "99a5ab390cb51b1922d757cd449c0a057d087b73e2eb151fcb3d6e749fa6bc41",
-                      "size":  13375251
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.13/TotalCommanderCraft-Setup-0.3.13.exe",
+                      "sha256":  "6023d9f2a80cca101af5888e1f555db489bfe54848b31eeeeaae4537b5c7518e",
+                      "size":  13380300
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.12/totalcommandercraft_0.3.12_amd64.deb",
-                                           "sha256":  "23918da3fa1e64f807820d18aa23f38f76c285f3274784bc281e3fecd3c54b20",
-                                           "size":  26134704
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.13/totalcommandercraft_0.3.13_amd64.deb",
+                                           "sha256":  "3345af4ca4de72f8e701e6ec945d416c3ed73bda2f9c45ea6443ca1573b86e0b",
+                                           "size":  26147484
                                        }
                   }
 }
