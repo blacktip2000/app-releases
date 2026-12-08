@@ -74,3 +74,10 @@ Start the notes file with a summary section; `tools/publish.ps1` copies its bull
 
 `publish.ps1 -Installer <Setup.exe> [-LinuxX64 <amd64.deb>] [-LinuxArm64 <arm64.deb>]` writes `installers` = { `windows-x64`, `linux-x64`, `linux-arm64` } to the manifest.
 Apps pick the entry for their own platform; `installer` (Windows) stays for apps 0.4.x and older.
+
+## Retention policy (2026-12-08~)
+
+- Kept: change history = version records `apps/<App>/versions/<SemVer>.json`, `latest.json` history, git log and release tags.
+- Binaries: only the **latest** release of each app is kept. After a successful publish (manifest visible on raw), `publish.ps1` deletes the app's older GitHub releases (assets). Git tags stay.
+- `-KeepOldReleases` skips the cleanup; `publish.ps1 -App <App> -Version <latest> -PruneOnly` runs only the cleanup.
+- Old version records still list their installer URL, but those downloads no longer exist. Apps always update to `latest.json`.

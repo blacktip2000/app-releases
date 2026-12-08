@@ -2,6 +2,9 @@
 # Usage: powershell -ExecutionPolicy Bypass -File tools\publish.ps1 -App CCCAN -Version 0.3.0 -Installer path\to\Setup.exe -NotesFile notes.md
 #        [-LinuxX64 path\to\cccan_0.3.0_amd64.deb] [-LinuxArm64 path\to\cccan_0.3.0_arm64.deb]
 #        [-MacUniversal path\to\CCCAN-0.3.0-macos-universal.dmg]   (platform key macos-universal)
+#        [-KeepOldReleases]   after publishing, older releases (binaries) of the app are deleted unless this is set
+#        tools\publish.ps1 -App CCCAN -Version 0.3.0 -PruneOnly   (only delete releases of CCCAN other than v0.3.0)
+# Policy: version records (apps/<App>/versions/*.json), git history and tags are kept; only the latest release binaries are kept.
 #
 # Notes file (UTF-8 markdown). Optional summary section at the top, shown first in the app's update dialog:
 #   ### <summary heading: Korean "yoyak" (U+C694 U+C57D) or "Summary">
@@ -14,23 +17,47 @@
 param(
     [Parameter(Mandatory = $true)][string]$App,
     [Parameter(Mandatory = $true)][string]$Version,
-    [Parameter(Mandatory = $true)][string]$Installer,
-    [Parameter(Mandatory = $true)][string]$NotesFile,
+    [string]$Installer = "",
+    [string]$NotesFile = "",
     [string]$Repo = "blacktip2000/app-releases",
     [string]$ManifestName = "latest.json",
     [int]$HistoryCount = 10,
     [string]$LinuxX64 = "",
     [string]$LinuxArm64 = "",
     [string]$MacUniversal = "",
-    [switch]$ManifestOnly  # rebuild manifest for an already released version (no new release / asset)
+    [switch]$ManifestOnly,  # rebuild manifest for an already released version (no new release / asset)
+    [switch]$KeepOldReleases,  # do not delete this app's older releases after publishing
+    [switch]$PruneOnly         # only delete this app's releases older than -Version (needs -App -Version)
 )
 $ErrorActionPreference = "Continue"  # native tools write warnings to stderr; check $LASTEXITCODE instead
 $root = Split-Path -Parent $PSScriptRoot
 
 if ($App -notmatch '^[A-Za-z0-9_-]+$') { throw "invalid app name: $App" }
 if ($Version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?$') { throw "invalid SemVer: $Version" }
-if (-not (Test-Path $Installer)) { throw "installer not found: $Installer" }
-if (-not (Test-Path $NotesFile)) { throw "notes file not found: $NotesFile" }
+$tag = "$App-v$Version"
+
+# Delete GitHub releases (= binaries) of this app except $tag. Git tags and version records stay (change history).
+function Remove-OldReleases {
+    $null = gh release view $tag -R $Repo 2>&1
+    if ($LASTEXITCODE -ne 0) { throw "release $tag not found - refusing to prune" }
+    $all = gh release list -R $Repo -L 1000 --json tagName | ConvertFrom-Json
+    if ($LASTEXITCODE -ne 0) { throw "gh release list failed" }
+    $old = @($all | ForEach-Object { $_.tagName } | Where-Object { $_ -like "$App-v*" -and $_ -ne $tag })
+    if (-not $old.Count) { Write-Host "  nothing to prune"; return }
+    foreach ($t in $old) {
+        gh release delete $t -R $Repo --yes 2>&1 | Out-Null
+        if ($LASTEXITCODE -eq 0) { Write-Host "  deleted release $t (tag kept)" } else { Write-Warning "  failed to delete release $t" }
+    }
+}
+
+if ($PruneOnly) {
+    Write-Host "prune older $App releases (keep $tag)"
+    Remove-OldReleases
+    exit 0
+}
+
+if (-not $Installer -or -not (Test-Path $Installer)) { throw "installer not found: $Installer" }
+if (-not $NotesFile -or -not (Test-Path $NotesFile)) { throw "notes file not found: $NotesFile" }
 
 $KoSummary = -join [char[]](0xC694, 0xC57D)                                          # Korean "summary"
 $KoPrev = -join [char[]](0xC774, 0xC804, 0x20, 0xBC84, 0xC804, 0x20, 0xC694, 0xC57D)  # Korean "previous version summary"
@@ -111,7 +138,7 @@ foreach ($h in ($history | Select-Object -First 3)) {
 if ($prevLines.Count) { $notes += "`n`n### $KoPrev`n" + ($prevLines -join "`n") }
 
 if (-not $ManifestOnly) {
-    Write-Host "[1/4] release $tag ($($assets.Keys -join ', '))"
+    Write-Host "[1/5] release $tag ($($assets.Keys -join ', '))"
     $null = gh release view $tag -R $Repo 2>&1
     if ($LASTEXITCODE -eq 0) {
         # Never replace an asset: the download CDN may keep serving the old bytes, and clients verify SHA-256.
@@ -121,12 +148,12 @@ if (-not $ManifestOnly) {
     gh release create $tag @files -R $Repo --title "$App v$Version" --notes-file $NotesFile
     if ($LASTEXITCODE -ne 0) { throw "gh release failed" }
 } else {
-    Write-Host "[1/4] manifest only (release $tag must already exist)"
+    Write-Host "[1/5] manifest only (release $tag must already exist)"
     $null = gh release view $tag -R $Repo 2>&1
     if ($LASTEXITCODE -ne 0) { throw "release $tag not found" }
 }
 
-Write-Host "[2/4] manifest (summary $($summary.Count), history $($history.Count))"
+Write-Host "[2/5] manifest (summary $($summary.Count), history $($history.Count))"
 $published = Get-Date -Format "yyyy-MM-dd"
 $existing = Join-Path $appDir "versions\$Version.json"
 if ($ManifestOnly -and (Test-Path $existing)) { $published = ([IO.File]::ReadAllText($existing, [Text.Encoding]::UTF8) | ConvertFrom-Json).published }
@@ -161,20 +188,33 @@ $utf8 = New-Object Text.UTF8Encoding($false)
 [IO.File]::WriteAllText($existing, $json, $utf8)
 [IO.File]::WriteAllText((Join-Path $appDir $ManifestName), $json, $utf8)
 
-Write-Host "[3/4] commit & push"
+Write-Host "[3/5] commit & push"
 git -C $root pull -q --rebase 2>&1 | Out-Null
 git -C $root add "apps/$App" "tools" 2>&1 | Out-Null
 git -C $root commit -q -m "$App $Version ($ManifestName)" 2>&1 | Out-Null
 git -C $root push -q 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "git push failed" }
 
-Write-Host "[4/4] verify"
+Write-Host "[4/5] verify"
 $url = "https://raw.githubusercontent.com/$Repo/main/apps/$App/$ManifestName"
+$visible = $false
 for ($i = 0; $i -lt 12; $i++) {
     try {
         $m = Invoke-RestMethod -Uri $url -Headers @{ "Cache-Control" = "no-cache" }
-        if ($m.version -eq $Version -and $m.installer.sha256 -eq $sha -and $m.published -eq $published) { Write-Host "OK: $url -> $Version"; exit 0 }
+        if ($m.version -eq $Version -and $m.installer.sha256 -eq $sha -and $m.published -eq $published) { Write-Host "OK: $url -> $Version"; $visible = $true; break }
     } catch { }
     Start-Sleep -Seconds 10
 }
-Write-Warning "manifest not visible yet at $url (CDN cache up to ~5 min)"
+if (-not $visible) { Write-Warning "manifest not visible yet at $url (CDN cache up to ~5 min)" }
+
+# Policy (2026-12-08): keep the change history (apps/<App>/versions/*.json, git log, tags) but only the
+# latest release binaries. Delete this app's older GitHub releases (their assets); git tags are kept.
+# Skipped while the new manifest is not visible yet, so clients reading a cached latest.json still find the previous asset.
+Write-Host "[5/5] prune older $App releases (binaries)"
+if ($KeepOldReleases -or $ManifestOnly) {
+    Write-Host "  skip"
+} elseif (-not $visible) {
+    Write-Warning "  skip: manifest not visible yet. Run later: tools\publish.ps1 -App $App -Version $Version -PruneOnly"
+} else {
+    Remove-OldReleases
+}
