@@ -1,0 +1,36 @@
+{
+    "schema":  1,
+    "app":  "TotalCommanderCraft",
+    "version":  "0.3.14",
+    "tag":  "TotalCommanderCraft-v0.3.14",
+    "published":  "2026-12-08",
+    "summary":  [
+                    "AI 도우미가 설치된 7-Zip으로 압축하고 풀 수 있습니다",
+                    "휴지통보다 큰 파일을 지울 때 알 수 없는 오류 코드(0x80270027) 대신 이유를 알려 주고 영구 삭제할지 묻습니다"
+                ],
+    "notes":  "## 0.3.14\r\n### 요약\r\n- AI 도우미가 설치된 7-Zip으로 압축하고 풀 수 있습니다\r\n- 휴지통보다 큰 파일을 지울 때 알 수 없는 오류 코드(0x80270027) 대신 이유를 알려 주고 영구 삭제할지 묻습니다\r\n\r\n### Added\r\n- AI 압축 도구: AI 도우미가 설치된 7-Zip(PATH, 레지스트리, Program Files에서 찾음)을 알아보고 압축(zip, 7z, tar 등, 수준·암호 지정), 압축 풀기(zip, 7z, rar, iso 등, 같은 이름은 건너뛰기·덮어쓰기·이름 바꾸기), 압축 파일 안 목록 보기를 할 수 있습니다. 압축과 풀기는 실행 전에 채팅에서 확인을 받습니다\r\n\r\n### Fixed\r\n- 복사 중 UI 느려짐 완화: 복사·이동 중인 폴더를 계속 다시 읽지 않고 작업이 끝날 때 한 번만 새로 고칩니다. 작업 진행 표시는 덜 자주 갱신하고, 긴 파일 이름 때문에 창 배치가 흔들리지 않게 했으며, 파일 작업은 화면보다 낮은 우선순위로 돌립니다\r\n- 휴지통에 못 넣는 파일: 드라이브의 휴지통 최대 크기보다 큰 파일은 \"휴지통보다 큰 파일입니다. 영구 삭제할까요?\"라고 묻고, 영구 삭제를 고르면 그 파일만 바로 지웁니다. 함께 고른 다른 파일은 그대로 휴지통으로 갑니다\r\n- 휴지통이 없는 드라이브, 휴지통을 끈 드라이브, 사용 중인 파일 등도 오류 코드 대신 한글 이유로 보여 줍니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.14",
+    "history":  [
+                    {
+                        "version":  "0.3.13",
+                        "published":  "2026-12-08",
+                        "summary":  [
+                                        "하위 폴더에 들어갔다가 돌아오면 보던 위치가 그대로 남습니다",
+                                        "열 머리글 정렬을 폴더마다 따로 기억합니다"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.14/TotalCommanderCraft-Setup-0.3.14.exe",
+                      "sha256":  "9166b9fdf3b550488321423e4df7cfceb04d29e044c2b66b7526c3f0240eb23a",
+                      "size":  13397508
+                  },
+    "platforms":  {
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.14/totalcommandercraft_0.3.14_amd64.deb",
+                                           "sha256":  "2c318206a1914c30ef8987db73a308f6a296a9af9d5171b1315a02cccd1b8282",
+                                           "size":  26156948
+                                       }
+                  }
+}

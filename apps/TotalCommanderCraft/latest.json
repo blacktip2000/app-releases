@@ -1,101 +1,36 @@
 {
     "schema":  1,
     "app":  "TotalCommanderCraft",
-    "version":  "0.3.13",
-    "tag":  "TotalCommanderCraft-v0.3.13",
+    "version":  "0.3.14",
+    "tag":  "TotalCommanderCraft-v0.3.14",
     "published":  "2026-12-08",
     "summary":  [
-                    "하위 폴더에 들어갔다가 돌아오면 보던 위치가 그대로 남습니다",
-                    "열 머리글 정렬을 폴더마다 따로 기억합니다"
+                    "AI 도우미가 설치된 7-Zip으로 압축하고 풀 수 있습니다",
+                    "휴지통보다 큰 파일을 지울 때 알 수 없는 오류 코드(0x80270027) 대신 이유를 알려 주고 영구 삭제할지 묻습니다"
                 ],
-    "notes":  "## 0.3.13\n### 요약\n- 하위 폴더에 들어갔다가 돌아오면 보던 위치가 그대로 남습니다\n- 열 머리글 정렬을 폴더마다 따로 기억합니다\n\n### Changed\n- 보던 위치 복원: 뒤로·앞으로(Alt+←/→, 마우스 뒤로 버튼)나 상위 폴더(Backspace, ..)로 돌아오면 맨 위로 튀지 않고 떠날 때의 스크롤 위치와 커서 항목으로 돌아갑니다. 상위 폴더로 올라가면 방금 나온 폴더에 커서가 놓입니다\n- 폴더별 정렬: 머리글을 눌러 바꾼 정렬(이름·확장자·크기·날짜, 오름/내림)이 그 폴더에만 적용되고 다음에 다시 열어도 유지됩니다. 기록이 없는 폴더는 이름 오름차순으로 열립니다. 이름 오름차순으로 되돌리면 그 폴더의 기록은 지워집니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.13",
+    "notes":  "## 0.3.14\r\n### 요약\r\n- AI 도우미가 설치된 7-Zip으로 압축하고 풀 수 있습니다\r\n- 휴지통보다 큰 파일을 지울 때 알 수 없는 오류 코드(0x80270027) 대신 이유를 알려 주고 영구 삭제할지 묻습니다\r\n\r\n### Added\r\n- AI 압축 도구: AI 도우미가 설치된 7-Zip(PATH, 레지스트리, Program Files에서 찾음)을 알아보고 압축(zip, 7z, tar 등, 수준·암호 지정), 압축 풀기(zip, 7z, rar, iso 등, 같은 이름은 건너뛰기·덮어쓰기·이름 바꾸기), 압축 파일 안 목록 보기를 할 수 있습니다. 압축과 풀기는 실행 전에 채팅에서 확인을 받습니다\r\n\r\n### Fixed\r\n- 복사 중 UI 느려짐 완화: 복사·이동 중인 폴더를 계속 다시 읽지 않고 작업이 끝날 때 한 번만 새로 고칩니다. 작업 진행 표시는 덜 자주 갱신하고, 긴 파일 이름 때문에 창 배치가 흔들리지 않게 했으며, 파일 작업은 화면보다 낮은 우선순위로 돌립니다\r\n- 휴지통에 못 넣는 파일: 드라이브의 휴지통 최대 크기보다 큰 파일은 \"휴지통보다 큰 파일입니다. 영구 삭제할까요?\"라고 묻고, 영구 삭제를 고르면 그 파일만 바로 지웁니다. 함께 고른 다른 파일은 그대로 휴지통으로 갑니다\r\n- 휴지통이 없는 드라이브, 휴지통을 끈 드라이브, 사용 중인 파일 등도 오류 코드 대신 한글 이유로 보여 줍니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.3.14",
     "history":  [
                     {
-                        "version":  "0.3.12",
-                        "published":  "2026-12-07",
+                        "version":  "0.3.13",
+                        "published":  "2026-12-08",
                         "summary":  [
-                                        "TotalCommanderCraft를 하나만 띄우는 옵션이 생겼습니다 (기본 켬)"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.11",
-                        "published":  "2026-12-07",
-                        "summary":  [
-                                        "빠른 검색에서 한글이 입력되지 않던 문제를 고쳤습니다",
-                                        "빠른 검색에 글자를 치면 바로 일치하는 파일·폴더만 보입니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.10",
-                        "published":  "2026-12-07",
-                        "summary":  [
-                                        "Space(또는 Insert)로 여러 파일을 골라 선택할 수 있습니다 (설정 → 동작에서 켜고 끔)",
-                                        "빠른 검색에서 한글 첫 글자가 영문으로 들어가던 문제를 고쳤고, 이름 가운데·뒷부분 글자로도 찾습니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.9",
-                        "published":  "2026-12-03",
-                        "summary":  [
-                                        "파일·폴더 선택이 Windows 파일 탐색기와 같은 방식으로 바뀌었습니다. 붉은 표시 대신 파란 강조색으로 선택되고, 클릭·빈 곳 클릭으로 바로 해제됩니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.8",
-                        "published":  "2026-12-03",
-                        "summary":  [
-                                        "탭을 누르거나 새 탭을 열면 바로 그 탭의 파일 목록에서 키보드를 쓸 수 있습니다. 창이 깨져 보이던 문제와 네트워크 폴더에서 AI가 답을 못 하던 문제를 고쳤습니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.7",
-                        "published":  "2026-12-03",
-                        "summary":  [
-                                        "네트워크 공유(\\\\서버\\공유)를 주소창에 바로 입력해 열 수 있고, 로그인이 필요하면 로그인 창이 뜹니다. 자주 쓰는 공유는 사이드바 \u0027네트워크\u0027에 저장해 바로 갈 수 있습니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.6",
-                        "published":  "2026-12-03",
-                        "summary":  [
-                                        "파일 크기가 KB·MB·GB로 읽기 쉽게 보입니다. 확장자를 이름에 붙여 보일 수 있고, TortoiseGit 같은 상태 아이콘과 프로그램별 아이콘이 보입니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.5",
-                        "published":  "2026-12-01",
-                        "summary":  [
-                                        "파일·폴더 아이콘이 Windows 탐색기와 같은 시스템 아이콘으로 보입니다 (엑셀·워드·PDF 등 연결된 프로그램 아이콘). Linux는 데스크톱 테마의 파일 형식 아이콘을 씁니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.4",
-                        "published":  "2026-12-01",
-                        "summary":  [
-                                        "휴지통에 넣을 수 없는 항목(경로가 너무 긴 파일, 네트워크 위치 등)은 Windows 탐색기처럼 이유를 보여 주고 영구 삭제할지 묻습니다"
-                                    ]
-                    },
-                    {
-                        "version":  "0.3.3",
-                        "published":  "2026-12-01",
-                        "summary":  [
-                                        "끌지 않았는데 엉뚱한 폴더가 끌려서 복사되던 문제를 고쳤습니다",
-                                        "끌어 놓아 복사·이동할 때 확인 창이 나옵니다 (TC 기본값과 같음, 설정에서 끌 수 있음)"
+                                        "하위 폴더에 들어갔다가 돌아오면 보던 위치가 그대로 남습니다",
+                                        "열 머리글 정렬을 폴더마다 따로 기억합니다"
                                     ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.13/TotalCommanderCraft-Setup-0.3.13.exe",
-                      "sha256":  "6023d9f2a80cca101af5888e1f555db489bfe54848b31eeeeaae4537b5c7518e",
-                      "size":  13380300
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.14/TotalCommanderCraft-Setup-0.3.14.exe",
+                      "sha256":  "9166b9fdf3b550488321423e4df7cfceb04d29e044c2b66b7526c3f0240eb23a",
+                      "size":  13397508
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.13/totalcommandercraft_0.3.13_amd64.deb",
-                                           "sha256":  "3345af4ca4de72f8e701e6ec945d416c3ed73bda2f9c45ea6443ca1573b86e0b",
-                                           "size":  26147484
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.3.14/totalcommandercraft_0.3.14_amd64.deb",
+                                           "sha256":  "2c318206a1914c30ef8987db73a308f6a296a9af9d5171b1315a02cccd1b8282",
+                                           "size":  26156948
                                        }
                   }
 }
