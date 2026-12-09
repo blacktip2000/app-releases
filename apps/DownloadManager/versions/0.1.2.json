@@ -1,0 +1,46 @@
+{
+    "schema":  1,
+    "app":  "DownloadManager",
+    "version":  "0.1.2",
+    "tag":  "DownloadManager-v0.1.2",
+    "published":  "2026-11-29",
+    "summary":  [
+                    "브라우저가 \"다운로드\"로 처리하는 파일은 확장자와 관계없이 모두 앱으로 가져오기",
+                    "PDF·이미지처럼 브라우저가 바로 여는 파일은 그대로 브라우저에서 열림",
+                    "앱을 시작할 때 지난번에 받다가 멈춘 다운로드가 있으면 이어받을지 묻기"
+                ],
+    "notes":  "### 요약\n- 브라우저가 \"다운로드\"로 처리하는 파일은 확장자와 관계없이 모두 앱으로 가져오기\n- PDF·이미지처럼 브라우저가 바로 여는 파일은 그대로 브라우저에서 열림\n- 앱을 시작할 때 지난번에 받다가 멈춘 다운로드가 있으면 이어받을지 묻기\n\n### Changed\n- 브라우저 연동: 가져올 확장자 목록을 없앰. 저장 창이나 다운로드가 뜨는 경우는 모두 앱이 받음(제외 사이트·최소 크기·시크릿 창 제외는 유지)\n- 시작 시 이어받기 질문: 받는 중이거나 대기 중에 앱이 끝난 항목(정상 종료·강제 종료·정전 모두)은 자동으로 시작하지 않고, 다음 실행 때 [모두 이어받기 / 나중에] 창을 띄움\n\n### 이전 버전 요약\nv0.1.1\n- 큰 파일을 받을 때 잠깐씩 멈추던 문제 수정(디스크 0 채우기 대기 제거)\n- 카테고리 기능 삭제\n- 브라우저에서 가져갈 때 브라우저의 저장 창·다운로드 창이 뜨지 않도록\nv0.1.0\n- 첫 릴리스: 구간을 동적으로 나눠 여러 연결로 받는 HTTP/HTTPS 다운로드 매니저\n- Chrome / Edge 확장으로 브라우저 다운로드를 자동으로 가져오기\n- 시작 시 자동 업데이트 확인",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.1.2",
+    "history":  [
+                    {
+                        "version":  "0.1.1",
+                        "published":  "2026-11-29",
+                        "summary":  [
+                                        "큰 파일을 받을 때 잠깐씩 멈추던 문제 수정(디스크 0 채우기 대기 제거)",
+                                        "카테고리 기능 삭제",
+                                        "브라우저에서 가져갈 때 브라우저의 저장 창·다운로드 창이 뜨지 않도록"
+                                    ]
+                    },
+                    {
+                        "version":  "0.1.0",
+                        "published":  "2026-11-29",
+                        "summary":  [
+                                        "첫 릴리스: 구간을 동적으로 나눠 여러 연결로 받는 HTTP/HTTPS 다운로드 매니저",
+                                        "Chrome / Edge 확장으로 브라우저 다운로드를 자동으로 가져오기",
+                                        "시작 시 자동 업데이트 확인"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.1.2/DownloadManager-Setup-0.1.2.exe",
+                      "sha256":  "198be4d3c57c7015048f8e438c7aff9ad3332982e65a4dd65eab80423126953d",
+                      "size":  3227673
+                  },
+    "installers":  {
+                       "windows-x64":  {
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.1.2/DownloadManager-Setup-0.1.2.exe",
+                                           "sha256":  "198be4d3c57c7015048f8e438c7aff9ad3332982e65a4dd65eab80423126953d",
+                                           "size":  3227673
+                                       }
+                   }
+}

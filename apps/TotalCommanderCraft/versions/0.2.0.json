@@ -1,0 +1,38 @@
+{
+    "schema":  1,
+    "app":  "TotalCommanderCraft",
+    "version":  "0.2.0",
+    "tag":  "TotalCommanderCraft-v0.2.0",
+    "published":  "2026-12-01",
+    "summary":  [
+                    "AI 도우미가 생겼습니다. 말로 파일을 찾고, 패널에 보여 주고, 일괄로 복사·이동·삭제·이름 바꾸기를 합니다",
+                    "쓰는 AI는 설정 → AI 에서 고릅니다: GitHub Copilot, Claude, OpenAI 호환, 로컬 AI(Ollama)",
+                    "대화는 저장되어 나중에 다시 열어 볼 수 있습니다"
+                ],
+    "notes":  "### 요약\r\n- AI 도우미가 생겼습니다. 말로 파일을 찾고, 패널에 보여 주고, 일괄로 복사·이동·삭제·이름 바꾸기를 합니다\r\n- 쓰는 AI는 설정 → AI 에서 고릅니다: GitHub Copilot, Claude, OpenAI 호환, 로컬 AI(Ollama)\r\n- 대화는 저장되어 나중에 다시 열어 볼 수 있습니다\r\n\r\n### Added\r\n- AI 도우미 패널: 상단 막대·사이드바 도구의 AI 버튼, 명령 메뉴, Ctrl+I. 오른쪽에 채팅 패널이 열립니다\r\n- 파일 명령: 파일 찾기(이름 마스크, 내용, 크기, 수정 날짜, 하위 폴더), 찾은 파일을 패널에 표시·선택, 폴더 이동, 새 폴더, 복사·이동·삭제(휴지통/영구)·이름 바꾸기\r\n- 확인 단계: 복사·이동·삭제·이름 바꾸기는 대상 목록을 보여 주는 확인 카드에서 \"실행\"을 눌러야 진행되고, 작업 목록에서 진행 상황을 볼 수 있습니다\r\n- 에이전트 선택: GitHub Copilot CLI, Claude Code CLI(로그인한 계정 사용), Anthropic API, OpenAI 호환 API, 로컬 AI(Ollama · LM Studio). 연결 확인 버튼\r\n- 대화 기록: 대화가 자동 저장되고, 지난 대화 목록에서 찾기·열기·이어 하기·삭제·Markdown 내보내기",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/TotalCommanderCraft-v0.2.0",
+    "history":  [
+                    {
+                        "version":  "0.1.0",
+                        "published":  "2026-12-01",
+                        "summary":  [
+                                        "Total Commander 단축키를 그대로 쓰는 두 패널 파일 관리자 첫 버전",
+                                        "백그라운드 복사·이동 + 대기열, ZIP을 폴더처럼, FTP 연결",
+                                        "파일 찾기, 다중 이름 바꾸기, 폴더 동기화, 빠른 보기"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.2.0/TotalCommanderCraft-Setup-0.2.0.exe",
+                      "sha256":  "59fa43897824d59840c09ed712eec109964a9ffe1909caa89635369c99eb0d8b",
+                      "size":  13210507
+                  },
+    "platforms":  {
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/TotalCommanderCraft-v0.2.0/totalcommandercraft_0.2.0_amd64.deb",
+                                           "sha256":  "2ec4f1e8dd2e55083063d9ee525ea5fe251e914fbe11ec5a3a3dfe2cc6b007a4",
+                                           "size":  26045608
+                                       }
+                  }
+}

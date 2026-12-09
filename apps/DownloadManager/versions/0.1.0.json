@@ -1,0 +1,29 @@
+{
+    "schema":  1,
+    "app":  "DownloadManager",
+    "version":  "0.1.0",
+    "tag":  "DownloadManager-v0.1.0",
+    "published":  "2026-11-29",
+    "summary":  [
+                    "첫 릴리스: 구간을 동적으로 나눠 여러 연결로 받는 HTTP/HTTPS 다운로드 매니저",
+                    "Chrome / Edge 확장으로 브라우저 다운로드를 자동으로 가져오기",
+                    "시작 시 자동 업데이트 확인"
+                ],
+    "notes":  "### 요약\n- 첫 릴리스: 구간을 동적으로 나눠 여러 연결로 받는 HTTP/HTTPS 다운로드 매니저\n- Chrome / Edge 확장으로 브라우저 다운로드를 자동으로 가져오기\n- 시작 시 자동 업데이트 확인\n\n### Added\n- 다운로드 엔진: libcurl multi 네트워크 스레드 1개 + 동적 분할(남은 구간 중 가장 큰 것을 반으로), 구간마다 별도 TCP 연결, 연결 재사용, 미리 할당한 단일 파일에 바로 쓰기(합치기 단계 없음)\n- 이어받기: 디스크에 쓴 위치를 2초마다 저장 → 앱 종료·크래시·정전 후 이어받기, If-Range 로 서버 파일 변경 감지\n- 서버 대응: 503/429 이면 연결 수 자동 축소, 지수 백오프 재시도, Range 미지원 서버는 단일 연결\n- 화면: CCCAN 과 같은 다크/라이트 테마, 카테고리·상태별 목록, 구간 진행 막대, 속도 제한, 검색, 트레이, 완료 알림\n- 브라우저 연동: Chrome/Edge MV3 확장 + Native Messaging 호스트(dm-nmhost), 쿠키·Referer 전달, 링크 우클릭 메뉴\n- 명령행: DownloadManager.exe /d URL [/p 폴더] [/f 이름] [/a] [/n], dm-cli 단독 실행 도구\n- 자동 업데이트: app-releases 매니페스트 확인 → SHA-256 검증 → 설치 후 재실행",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.1.0",
+    "history":  [
+
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.1.0/DownloadManager-Setup-0.1.0.exe",
+                      "sha256":  "db299150974bc61e1fbff18c3e795eb802d0187fb9470acbaff3f5273bc6cbe9",
+                      "size":  3233631
+                  },
+    "installers":  {
+                       "windows-x64":  {
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.1.0/DownloadManager-Setup-0.1.0.exe",
+                                           "sha256":  "db299150974bc61e1fbff18c3e795eb802d0187fb9470acbaff3f5273bc6cbe9",
+                                           "size":  3233631
+                                       }
+                   }
+}
