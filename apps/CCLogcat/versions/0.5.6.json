@@ -1,0 +1,52 @@
+{
+    "schema":  1,
+    "app":  "CCLogcat",
+    "version":  "0.5.6",
+    "tag":  "CCLogcat-v0.5.6",
+    "published":  "2026-12-09",
+    "summary":  [
+                    "기기 파일 탐색기 추가: 기기 카드 [파일] 또는 도구 \u003e 파일 탐색기",
+                    "더블클릭으로 열기 (로그 파일은 로그 탭, 텍스트는 메모장), PC 파일을 끌어다 놓아 기기로 복사, 자동 새로고침"
+                ],
+    "notes":  "### 요약\n- 기기 파일 탐색기 추가: 기기 카드 [파일] 또는 도구 \u003e 파일 탐색기\n- 더블클릭으로 열기 (로그 파일은 로그 탭, 텍스트는 메모장), PC 파일을 끌어다 놓아 기기로 복사, 자동 새로고침\n\n### Added\n- 기기 파일 탐색기 (별도 창)\n  - 목록: 이름 · 크기 · 수정 날짜 · 권한 · 소유자. 열 제목 클릭 = 정렬 (다시 누르면 반대로, 폴더는 항상 위)\n  - 더블클릭 / Enter: 폴더 = 들어가기, 로그(.log, logcat*, tombstone_*, anr_*, traces, kmsg, bugreport*.txt) = 오른쪽 로그 탭, 텍스트(.txt .xml .json .prop .rc ... 확장자 없는 파일) = 메모장(macOS 텍스트 편집기), 그 밖(사진·영상 등) = OS 기본 앱\n  - 우클릭 메뉴: 열기 / 로그 탭으로 / 메모장으로 / 기본 앱으로 / PC로 저장 / 이름 바꾸기 / 삭제 / 경로·이름 복사 / 즐겨찾기 추가. 여러 로그를 골라 [로그 탭으로] 하면 시간순으로 합쳐 한 탭에\n  - 끌어다 놓기: PC 탐색기의 파일·폴더를 창에 놓으면 현재 폴더로 복사(adb push). 목록의 항목을 다른 폴더 줄 위에 놓으면 기기 안에서 복사, Shift 를 누르고 놓으면 이동\n  - 자동 새로고침: 끔 / 1 / 2(기본) / 5 / 10초. 선택과 위치는 그대로 유지\n  - 이동: 뒤로 · 앞으로(Alt+←/→) · 위로(Backspace) · 경로 직접 입력(Ctrl+L) · 바로 가기(/sdcard, Download, /data/local/tmp, /data/anr, /data/tombstones ...) · 즐겨찾기\n  - PC로 저장(폴더 선택 후 열어 줌), PC 파일 올리기, 새 폴더, 이름 바꾸기(F2), 삭제(Delete, 확인 창), 이름 찾기(a|b, *), 숨김 파일, F5, Ctrl+A, Ctrl/Shift+클릭 여러 개 선택\n  - root (su): 루팅 기기에서 /data 등 읽기·삭제·복사. 받기·올리기는 /data/local/tmp 를 거쳐서\n  - 기기마다 마지막 폴더 기억, toybox(안드로이드 6+)·toolbox(구버전) ls 형식 모두 지원\n\n### 이전 버전 요약\nv0.5.5\n- macOS 판 추가: Apple Silicon·Intel 겸용 CCLogcat-0.5.5-macos-universal.dmg\n- 서명(공증) 없는 앱이라 처음 한 번은 Finder 에서 우클릭 \u003e 열기\nv0.5.4\n- (Windows) 시리얼 포트를 닫은 뒤 다시 열 수 없던 문제 수정 — adb.exe 가 COM 포트를 잡고 있던 현상",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/CCLogcat-v0.5.6",
+    "history":  [
+                    {
+                        "version":  "0.5.5",
+                        "published":  "2026-12-08",
+                        "summary":  [
+                                        "macOS 판 추가: Apple Silicon·Intel 겸용 CCLogcat-0.5.5-macos-universal.dmg",
+                                        "서명(공증) 없는 앱이라 처음 한 번은 Finder 에서 우클릭 \u003e 열기"
+                                    ]
+                    },
+                    {
+                        "version":  "0.5.4",
+                        "published":  "2026-11-25",
+                        "summary":  [
+                                        "(Windows) 시리얼 포트를 닫은 뒤 다시 열 수 없던 문제 수정 — adb.exe 가 COM 포트를 잡고 있던 현상"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.6/CCLogcat-Setup-0.5.6.exe",
+                      "sha256":  "38b8d76a249804fa677d31ae1a9cd7c12fabd9b54985278f2a53b7783aeb0177",
+                      "size":  7040484
+                  },
+    "installers":  {
+                       "windows-x64":  {
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.6/CCLogcat-Setup-0.5.6.exe",
+                                           "sha256":  "38b8d76a249804fa677d31ae1a9cd7c12fabd9b54985278f2a53b7783aeb0177",
+                                           "size":  7040484
+                                       },
+                       "linux-x64":  {
+                                         "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.6/cclogcat_0.5.6_amd64.deb",
+                                         "sha256":  "0d95bf2f6878cef9a2af3331cb83b034fc0c52045149862fbe6d4c01eb7eaf6e",
+                                         "size":  5665752
+                                     },
+                       "macos-universal":  {
+                                               "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.6/CCLogcat-0.5.6-macos-universal.dmg",
+                                               "sha256":  "1e674dafabab05b661b0a49e9fec5163155fba25db03301493736daefefca024",
+                                               "size":  15195579
+                                           }
+                   }
+}
