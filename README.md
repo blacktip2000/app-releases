@@ -10,7 +10,7 @@ blacktip2000의 앱 설치 파일 **공개 배포 전용** 레포입니다. 소�
 | 릴리스 태그 | `<App>-v<SemVer>` | `CCCAN-v0.3.0` |
 | 설치 파일 | 릴리스 자산 | `CCCAN-Setup-0.3.0.exe` |
 | 최신 매니페스트 | `apps/<App>/latest.json` | `apps/CCCAN/latest.json` |
-| 버전 기록 | `apps/<App>/versions/<SemVer>.json` | `apps/CCCAN/versions/0.3.0.json` |
+| 버전 기록 (최신 1개만) | `apps/<App>/versions/<SemVer>.json` | `apps/CCCAN/versions/0.3.0.json` |
 
 앱은 `https://raw.githubusercontent.com/blacktip2000/app-releases/main/apps/<App>/latest.json` 을 읽습니다.
 
@@ -64,7 +64,7 @@ Start the notes file with a summary section; `tools/publish.ps1` copies its bull
 ```
 
 - `summary`: bullets of the summary section (`### 요약` or `### Summary`). Apps from CCCAN 0.4.1 show it first.
-- `history`: summaries of previous versions (from `apps/<App>/versions/*.json`, newest first, up to 10).
+- `history`: summaries of previous versions (newest first, up to 10). Built from the previous `latest.json` (its version + its history), so it carries forward on every publish.
   Apps show every version newer than the installed one, so skipped versions are visible too.
   Entries without a summary carry their `notes` (the app summarizes them).
 - `notes`: full notes (markdown bold/code marks removed) + a short "previous versions" section for older apps that only read `notes`.
@@ -77,7 +77,8 @@ Apps pick the entry for their own platform; `installer` (Windows) stays for apps
 
 ## Retention policy (2026-12-08~)
 
-- Kept: change history = version records `apps/<App>/versions/<SemVer>.json`, `latest.json` history, git log and release tags.
+- Kept: change history = `latest.json` history (10 versions), the latest version record `apps/<App>/versions/<SemVer>.json`, git log and release tags.
+- Version records: only the latest file is kept; `publish.ps1` deletes older `versions/*.json` after writing the manifest (they stay in git history). `-CompactOnly` does this for an already published version.
 - Binaries: only the **latest** release of each app is kept. After a successful publish (manifest visible on raw), `publish.ps1` deletes the app's older GitHub releases (assets). Git tags stay.
 - `-KeepOldReleases` skips the cleanup; `publish.ps1 -App <App> -Version <latest> -PruneOnly` runs only the cleanup.
 - Old version records still list their installer URL, but those downloads no longer exist. Apps always update to `latest.json`.

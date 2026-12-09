@@ -4,6 +4,9 @@
 #        [-MacUniversal path\to\CCCAN-0.3.0-macos-universal.dmg]   (platform key macos-universal)
 #        [-KeepOldReleases]   after publishing, older releases (binaries) of the app are deleted unless this is set
 #        tools\publish.ps1 -App CCCAN -Version 0.3.0 -PruneOnly   (only delete releases of CCCAN other than v0.3.0)
+#        tools\publish.ps1 -App CCCAN -Version 0.3.0 -CompactOnly (fill latest.json history, keep only versions\0.3.0.json)
+# History: built from the previous latest.json (its version + its history) plus any versions\*.json still present,
+#          so apps/<App>/versions keeps only the latest record. Older records stay in git history.
 # Policy: version records (apps/<App>/versions/*.json), git history and tags are kept; only the latest release binaries are kept.
 #
 # Notes file (UTF-8 markdown). Optional summary section at the top, shown first in the app's update dialog:
@@ -27,7 +30,8 @@ param(
     [string]$MacUniversal = "",
     [switch]$ManifestOnly,  # rebuild manifest for an already released version (no new release / asset)
     [switch]$KeepOldReleases,  # do not delete this app's older releases after publishing
-    [switch]$PruneOnly         # only delete this app's releases older than -Version (needs -App -Version)
+    [switch]$PruneOnly,        # only delete this app's releases older than -Version (needs -App -Version)
+    [switch]$CompactOnly       # only rebuild latest.json history and delete older versions\*.json (needs -App -Version = current latest)
 )
 $ErrorActionPreference = "Continue"  # native tools write warnings to stderr; check $LASTEXITCODE instead
 $root = Split-Path -Parent $PSScriptRoot
@@ -56,8 +60,10 @@ if ($PruneOnly) {
     exit 0
 }
 
-if (-not $Installer -or -not (Test-Path $Installer)) { throw "installer not found: $Installer" }
-if (-not $NotesFile -or -not (Test-Path $NotesFile)) { throw "notes file not found: $NotesFile" }
+if (-not $CompactOnly) {
+    if (-not $Installer -or -not (Test-Path $Installer)) { throw "installer not found: $Installer" }
+    if (-not $NotesFile -or -not (Test-Path $NotesFile)) { throw "notes file not found: $NotesFile" }
+}
 
 $KoSummary = -join [char[]](0xC694, 0xC57D)                                          # Korean "summary"
 $KoPrev = -join [char[]](0xC774, 0xC804, 0x20, 0xBC84, 0xC804, 0x20, 0xC694, 0xC57D)  # Korean "previous version summary"
@@ -77,6 +83,92 @@ function Get-Summary([string]$text) {
         }
     }
     return , $out.ToArray()
+}
+
+function Get-Ver([string]$v) { [version]($v -replace '-.*$', '') }
+
+# manifest / version record / history entry -> history entry
+function To-Entry($v) {
+    $s = @()
+    if ($v.summary) { $s = @($v.summary) }
+    $n = [string]$v.notes
+    $cut = $n.IndexOf("`n### $KoPrev")
+    if ($cut -ge 0) { $n = $n.Substring(0, $cut) }
+    if (-not $s.Count) { $s = Get-Summary $n }
+    $e = [ordered]@{ version = [string]$v.version; published = [string]$v.published; summary = @($s) }
+    if (-not $s.Count) { $e.notes = $(if ($n.Length -gt 2000) { $n.Substring(0, 2000) } else { $n }) }
+    return $e
+}
+
+# previous versions (newest first): previous latest.json (+ its history) and any remaining versions\*.json
+function Get-History([string]$appDir, [string]$ver) {
+    $cur = Get-Ver $ver
+    $cands = New-Object System.Collections.Generic.List[object]
+    $lp = Join-Path $appDir $ManifestName
+    if (Test-Path $lp) {
+        $m = [IO.File]::ReadAllText($lp, [Text.Encoding]::UTF8) | ConvertFrom-Json
+        $cands.Add($m)
+        foreach ($h in @($m.history)) { if ($h) { $cands.Add($h) } }
+    }
+    Get-ChildItem (Join-Path $appDir "versions") -Filter *.json -ErrorAction SilentlyContinue | ForEach-Object {
+        $cands.Add(([IO.File]::ReadAllText($_.FullName, [Text.Encoding]::UTF8) | ConvertFrom-Json))
+    }
+    $seen = @{}
+    $out = @()
+    foreach ($c in $cands) {
+        $v = [string]$c.version
+        if ($v -notmatch '^\d+\.\d+\.\d+' -or $v -eq $ver -or $seen.ContainsKey($v)) { continue }
+        if ((Get-Ver $v) -ge $cur) { continue }
+        $seen[$v] = $true
+        $out += , (To-Entry $c)
+    }
+    return , @($out | Sort-Object { Get-Ver $_.version } -Descending | Select-Object -First $HistoryCount)
+}
+
+function Get-PrevLines($history) {
+    $lines = @()
+    foreach ($h in ($history | Select-Object -First 3)) {
+        if ($h.summary.Count) {
+            $lines += "v$($h.version)"
+            foreach ($l in $h.summary) { $lines += "- $l" }
+        }
+    }
+    return , $lines
+}
+
+# keep only versions\<ver>.json (older records remain in git history)
+function Remove-OldRecords([string]$appDir, [string]$ver) {
+    Get-ChildItem (Join-Path $appDir "versions") -Filter *.json -ErrorAction SilentlyContinue |
+        Where-Object { $_.BaseName -ne $ver } | ForEach-Object { Remove-Item $_.FullName; Write-Host "  removed record $($_.Name)" }
+}
+
+if ($CompactOnly) {
+    $appDir = Join-Path $root "apps\$App"
+    $lp = Join-Path $appDir $ManifestName
+    if (-not (Test-Path $lp)) { throw "manifest not found: $lp" }
+    $m = [IO.File]::ReadAllText($lp, [Text.Encoding]::UTF8) | ConvertFrom-Json
+    if ($m.version -ne $Version) { throw "latest.json is $($m.version), not $Version" }
+    git -C $root pull -q --rebase 2>&1 | Out-Null
+    $history = Get-History $appDir $Version
+    $n = [string]$m.notes
+    $cut = $n.IndexOf("`n`n### $KoPrev")
+    if ($cut -ge 0) { $n = $n.Substring(0, $cut) }
+    $pl = Get-PrevLines $history
+    if ($pl.Count) { $n += "`n`n### $KoPrev`n" + ($pl -join "`n") }
+    $m.notes = $n
+    $m.history = @($history)
+    $json = $m | ConvertTo-Json -Depth 6
+    $utf8 = New-Object Text.UTF8Encoding($false)
+    New-Item -ItemType Directory -Force -Path (Join-Path $appDir "versions") | Out-Null
+    [IO.File]::WriteAllText($lp, $json, $utf8)
+    [IO.File]::WriteAllText((Join-Path $appDir "versions\$Version.json"), $json, $utf8)
+    Write-Host "$App $Version history: $(($history | ForEach-Object { $_.version }) -join ', ')"
+    Remove-OldRecords $appDir $Version
+    git -C $root add -A "apps/$App" 2>&1 | Out-Null
+    git -C $root commit -q -m "$App $Version history in latest.json, keep only the latest version record" 2>&1 | Out-Null
+    git -C $root push -q 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "git push failed" }
+    exit 0
 }
 
 $inst = Get-Item $Installer
@@ -107,34 +199,13 @@ $summary = Get-Summary $notesMd
 $appDir = Join-Path $root "apps\$App"
 New-Item -ItemType Directory -Force -Path (Join-Path $appDir "versions") | Out-Null
 
-# history: previous versions (newest first)
-$history = @()
-$prev = Get-ChildItem (Join-Path $appDir "versions") -Filter *.json -ErrorAction SilentlyContinue |
-    Where-Object { $_.BaseName -match '^\d+\.\d+\.\d+$' -and $_.BaseName -ne $Version -and [version]$_.BaseName -lt [version]($Version -replace '-.*$', '') } |
-    Sort-Object { [version]$_.BaseName } -Descending | Select-Object -First $HistoryCount
-foreach ($f in $prev) {
-    $v = [IO.File]::ReadAllText($f.FullName, [Text.Encoding]::UTF8) | ConvertFrom-Json
-    $s = @()
-    if ($v.summary) { $s = @($v.summary) }
-    $n = [string]$v.notes
-    $cut = $n.IndexOf("`n### $KoPrev")
-    if ($cut -ge 0) { $n = $n.Substring(0, $cut) }
-    if (-not $s.Count) { $s = Get-Summary $n }
-    $e = [ordered]@{ version = [string]$v.version; published = [string]$v.published; summary = @($s) }
-    if (-not $s.Count) { $e.notes = $(if ($n.Length -gt 2000) { $n.Substring(0, 2000) } else { $n }) }
-    $history += $e
-}
+# history: previous versions (newest first) - from the previous latest.json and remaining version records
+$history = Get-History $appDir $Version
 
 # manifest notes: plain-ish text (old apps show it raw) + previous version summaries for apps that only read "notes"
 $notes = ($notesMd -replace '\*\*', '' -replace '`', '').TrimEnd()
 if ($notes.Length -gt 6000) { $notes = $notes.Substring(0, 6000) + "`n..." }
-$prevLines = @()
-foreach ($h in ($history | Select-Object -First 3)) {
-    if ($h.summary.Count) {
-        $prevLines += "v$($h.version)"
-        foreach ($l in $h.summary) { $prevLines += "- $l" }
-    }
-}
+$prevLines = Get-PrevLines $history
 if ($prevLines.Count) { $notes += "`n`n### $KoPrev`n" + ($prevLines -join "`n") }
 
 if (-not $ManifestOnly) {
@@ -187,10 +258,11 @@ $json = $manifest | ConvertTo-Json -Depth 6
 $utf8 = New-Object Text.UTF8Encoding($false)
 [IO.File]::WriteAllText($existing, $json, $utf8)
 [IO.File]::WriteAllText((Join-Path $appDir $ManifestName), $json, $utf8)
+Remove-OldRecords $appDir $Version
 
 Write-Host "[3/5] commit & push"
 git -C $root pull -q --rebase 2>&1 | Out-Null
-git -C $root add "apps/$App" "tools" 2>&1 | Out-Null
+git -C $root add -A "apps/$App" "tools" 2>&1 | Out-Null
 git -C $root commit -q -m "$App $Version ($ManifestName)" 2>&1 | Out-Null
 git -C $root push -q 2>&1 | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "git push failed" }
