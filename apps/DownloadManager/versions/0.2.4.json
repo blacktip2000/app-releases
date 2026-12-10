@@ -1,15 +1,24 @@
 {
     "schema":  1,
     "app":  "DownloadManager",
-    "version":  "0.2.3",
-    "tag":  "DownloadManager-v0.2.3",
+    "version":  "0.2.4",
+    "tag":  "DownloadManager-v0.2.4",
     "published":  "2026-12-10",
     "summary":  [
-                    "일부 사이트(APKPure·uptodown 등)에서 인증서 오류(\"self signed certificate in certificate chain\", \"unable to get local issuer certificate\")로 다운로드가 시작되지 않고 재시도만 반복하던 문제를 고쳤습니다."
+                    "완료 후 동작을 여러 개 순서대로 실행할 수 있습니다(예: 압축 풀기 → 폴더로 이동). \"폴더로 이동\" 동작이 추가되었습니다.",
+                    "받는 중에 저장 위치를 다른 드라이브로 바꾸면 모든 다운로드가 몇 분간 멈추던 문제를 고쳤습니다.",
+                    "시크릿 창의 다운로드가 앱으로 넘어오지 않던 문제를 고쳤습니다."
                 ],
-    "notes":  "### 요약\n- 일부 사이트(APKPure·uptodown 등)에서 인증서 오류(\"self signed certificate in certificate chain\", \"unable to get local issuer certificate\")로 다운로드가 시작되지 않고 재시도만 반복하던 문제를 고쳤습니다.\n\n### Fixed\n- 이 PC 에 아직 설치되지 않은 Windows 루트 인증서를 쓰는 사이트: 인증서 확인이 실패하면 Windows 가 해당 루트 인증서를 설치하게 한 뒤 자동으로 다시 연결\n\n### 이전 버전 요약\nv0.2.2\n- 다운로드할 때 뜨는 저장 위치 창이 브라우저 등 다른 창 아래에 숨던 문제를 고쳤습니다. 이제 맨 앞에 뜹니다.\n- 시크릿 창의 다운로드도 앱이 받습니다(확장 설정에서 \"시크릿 모드에서 허용\"을 켜야 함).\nv0.2.1\n- 브라우저에서는 열리는데 앱에서는 \"Connection was reset\" 으로 시작조차 못 하던 사이트도 받습니다. 회선이 사이트 이름을 보고 연결을 끊는 경우, 그 사이트만 사이트 이름을 암호화(ECH)해서 다시 연결합니다.\nv0.2.0\n- Claude 연동(MCP 서버 dm-mcp.exe): 채팅에서 파일 주소를 주면 앱이 저장·분할 다운로드·압축 풀기까지 알아서 처리\n- 설치하면 Claude 데스크톱·Claude Code 설정에 자동 등록(제거하면 해제), 업데이트도 앱과 함께\n- 외부 프로그램용 제어 API(추가·상태·목록·일시정지·재개·취소)와 명령행 /j \u003c요청.json\u003e\n- 쿠키도 압축 암호처럼 암호화해서 저장",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.2.3",
+    "notes":  "### 요약\n- 완료 후 동작을 여러 개 순서대로 실행할 수 있습니다(예: 압축 풀기 → 폴더로 이동). \"폴더로 이동\" 동작이 추가되었습니다.\n- 받는 중에 저장 위치를 다른 드라이브로 바꾸면 모든 다운로드가 몇 분간 멈추던 문제를 고쳤습니다.\n- 시크릿 창의 다운로드가 앱으로 넘어오지 않던 문제를 고쳤습니다.\n\n### 브라우저 확장 업데이트 필요\n- 확장 코드가 바뀌었습니다. 설치 후 chrome://extensions(Edge 는 edge://extensions)에서 DownloadManager 의 새로고침 버튼을 눌러 주세요.\n\n### 이전 버전 요약\nv0.2.3\n- 일부 사이트(APKPure·uptodown 등)에서 인증서 오류(\"self signed certificate in certificate chain\", \"unable to get local issuer certificate\")로 다운로드가 시작되지 않고 재시도만 반복하던 문제를 고쳤습니다.\nv0.2.2\n- 다운로드할 때 뜨는 저장 위치 창이 브라우저 등 다른 창 아래에 숨던 문제를 고쳤습니다. 이제 맨 앞에 뜹니다.\n- 시크릿 창의 다운로드도 앱이 받습니다(확장 설정에서 \"시크릿 모드에서 허용\"을 켜야 함).\nv0.2.1\n- 브라우저에서는 열리는데 앱에서는 \"Connection was reset\" 으로 시작조차 못 하던 사이트도 받습니다. 회선이 사이트 이름을 보고 연결을 끊는 경우, 그 사이트만 사이트 이름을 암호화(ECH)해서 다시 연결합니다.",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.2.4",
     "history":  [
+                    {
+                        "version":  "0.2.3",
+                        "published":  "2026-12-10",
+                        "summary":  [
+                                        "일부 사이트(APKPure·uptodown 등)에서 인증서 오류(\"self signed certificate in certificate chain\", \"unable to get local issuer certificate\")로 다운로드가 시작되지 않고 재시도만 반복하던 문제를 고쳤습니다."
+                                    ]
+                    },
                     {
                         "version":  "0.2.2",
                         "published":  "2026-12-08",
@@ -82,15 +91,15 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.3/DownloadManager-Setup-0.2.3.exe",
-                      "sha256":  "56a3def5622f8ed55ac1a5906f3440e5f45f064a14be4d3c88275e66c673a4fb",
-                      "size":  4060270
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.4/DownloadManager-Setup-0.2.4.exe",
+                      "sha256":  "83dd81cdbbaa425bc61a76d490acbc202f0b1025bbfffd335714d8905ea662f6",
+                      "size":  4077995
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.3/DownloadManager-Setup-0.2.3.exe",
-                                           "sha256":  "56a3def5622f8ed55ac1a5906f3440e5f45f064a14be4d3c88275e66c673a4fb",
-                                           "size":  4060270
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.4/DownloadManager-Setup-0.2.4.exe",
+                                           "sha256":  "83dd81cdbbaa425bc61a76d490acbc202f0b1025bbfffd335714d8905ea662f6",
+                                           "size":  4077995
                                        }
                    }
 }
