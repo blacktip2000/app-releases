@@ -1,17 +1,25 @@
 {
     "schema":  1,
     "app":  "CCLogcat",
-    "version":  "0.5.7",
-    "tag":  "CCLogcat-v0.5.7",
+    "version":  "0.5.8",
+    "tag":  "CCLogcat-v0.5.8",
     "published":  "2026-12-10",
     "summary":  [
-                    "파일 열기: 로그캣이 아닌 줄이 섞인 txt 도 처음부터 끝까지 전부 표시, PowerShell 로 저장한(UTF-16) 로그도 정상 표시",
-                    "파일 탐색기: 진행 표시만 계속 돌고 목록이 안 나오던 문제 수정",
-                    "파일 탐색기: root(su) 모드에서 \"su: invalid uid/gid \u0027-c\u0027\" 오류 수정, 처음 여는 폴더를 / 로"
+                    "UID 가 이름(root, system, u0_a123 등)으로 찍힌 로그도 로그캣으로 해석, UID 컬럼 추가",
+                    "F4(또는 Ctrl+F)로 검색 칸에 가면 기존 검색어가 전체 선택돼 바로 새로 입력"
                 ],
-    "notes":  "### 요약\n- 파일 열기: 로그캣이 아닌 줄이 섞인 txt 도 처음부터 끝까지 전부 표시, PowerShell 로 저장한(UTF-16) 로그도 정상 표시\n- 파일 탐색기: 진행 표시만 계속 돌고 목록이 안 나오던 문제 수정\n- 파일 탐색기: root(su) 모드에서 \"su: invalid uid/gid \u0027-c\u0027\" 오류 수정, 처음 여는 폴더를 / 로\n\n### Fixed\n- txt 파일이 중간부터 보이던 문제\n  - 파일 탭에도 실시간 수신용 \u0027최대 줄 수\u0027(기본 200만 줄)가 적용돼, 큰 파일은 앞부분이 잘렸음 → 파일 탭은 제한 없이 전부 불러옴\n  - 파일을 열면 자동 스크롤로 끝으로 가 있던 것 → 첫 줄부터 보이게\n  - 로그캣 형식이 아닌 줄은 메시지 칸에 줄 전체를 그대로 표시 (레벨 ?)\n- UTF-16 파일: Windows PowerShell 의 adb logcat \u003e log.txt 처럼 UTF-16 으로 저장된 파일이 파싱되지 않고 한글이 깨지던 문제 → 자동으로 UTF-8 로 변환 (BOM 이 없어도 판별)\n- UTF-8 BOM 이 있는 파일의 첫 줄, CR 만 쓰는 줄바꿈 파일(한 줄로 붙어 보이던 문제) 처리\n- 파일 탐색기 목록 멈춤: 목록을 읽는 중(특히 자동 새로고침 중)에 폴더를 옮기거나 기기·root 설정을 바꾸면, 늦게 도착한 이전 결과를 버리면서 \u0027읽는 중\u0027 상태가 꺼지지 않아 다시 읽지 않았음 → 이전 요청을 취소하고 바로 새로 읽음\n- 기기가 응답하지 않을 때(연결 불안정, su 권한 요청 창 대기 등) 목록은 15초, 삭제·복사 등은 3분 후 멈추고 안내 표시 (예전: 무한 대기)\n- root (su) 모드 오류 su: invalid uid/gid \u0027-c\u0027: 기기마다 su 사용법이 달라서 생긴 문제. 기기별로 한 번 확인해서 맞는 방식을 씀\n  - adb 가 이미 root (adb root, eng 빌드) → su 없이 실행\n  - Magisk · SuperSU → su -c \u0027명령\u0027\n  - AOSP userdebug 의 su (-c 를 모름) → su 0 sh -c \u0027명령\u0027\n  - 셋 다 안 되면 \"root 권한을 얻지 못했습니다\" 와 함께 각 방식의 응답을 보여 줌\n\n### Changed\n- 파일 탐색기를 처음 열 때 폴더: /sdcard → / (루트). 그 뒤로는 기기마다 마지막에 본 폴더에서 열림\n\n### 이전 버전 요약\nv0.5.6\n- 기기 파일 탐색기 추가: 기기 카드 [파일] 또는 도구 \u003e 파일 탐색기\n- 더블클릭으로 열기 (로그 파일은 로그 탭, 텍스트는 메모장), PC 파일을 끌어다 놓아 기기로 복사, 자동 새로고침\nv0.5.5\n- macOS 판 추가: Apple Silicon·Intel 겸용 CCLogcat-0.5.5-macos-universal.dmg\n- 서명(공증) 없는 앱이라 처음 한 번은 Finder 에서 우클릭 \u003e 열기\nv0.5.4\n- (Windows) 시리얼 포트를 닫은 뒤 다시 열 수 없던 문제 수정 — adb.exe 가 COM 포트를 잡고 있던 현상",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/CCLogcat-v0.5.7",
+    "notes":  "### 요약\n- UID 가 이름(root, system, u0_a123 등)으로 찍힌 로그도 로그캣으로 해석, UID 컬럼 추가\n- F4(또는 Ctrl+F)로 검색 칸에 가면 기존 검색어가 전체 선택돼 바로 새로 입력\n\n### Fixed\n- logcat -v uid 형식 (bugreport 의 SYSTEM LOG 처럼 시간 뒤에 UID 가 오는 로그): UID 가 숫자면 해석됐지만 root · system · shell · u0_a123 같은 이름이면 줄 전체가 메시지로 들어갔음 → PID · TID · 레벨 · 태그로 나눠 표시\n- -v zone 처럼 시간 뒤에 시간대(+0900)가 붙은 로그도 해석\n\n### Added\n- UID 컬럼: 시간과 PID 사이. 로그에 UID 가 있는 탭에서만 자동으로 보이고, 일반 logcat(threadtime) 탭은 지금과 같음. 열 제목 우클릭 / 보기 메뉴에서 끄기 가능\n- 검색 단축키 F4 (Ctrl+F 와 같음). 검색 칸으로 갈 때 들어 있던 검색어를 전체 선택해서, 바로 타이핑하면 새 검색어로 바뀜\n\n### 이전 버전 요약\nv0.5.7\n- 파일 열기: 로그캣이 아닌 줄이 섞인 txt 도 처음부터 끝까지 전부 표시, PowerShell 로 저장한(UTF-16) 로그도 정상 표시\n- 파일 탐색기: 진행 표시만 계속 돌고 목록이 안 나오던 문제 수정\n- 파일 탐색기: root(su) 모드에서 \"su: invalid uid/gid \u0027-c\u0027\" 오류 수정, 처음 여는 폴더를 / 로\nv0.5.6\n- 기기 파일 탐색기 추가: 기기 카드 [파일] 또는 도구 \u003e 파일 탐색기\n- 더블클릭으로 열기 (로그 파일은 로그 탭, 텍스트는 메모장), PC 파일을 끌어다 놓아 기기로 복사, 자동 새로고침\nv0.5.5\n- macOS 판 추가: Apple Silicon·Intel 겸용 CCLogcat-0.5.5-macos-universal.dmg\n- 서명(공증) 없는 앱이라 처음 한 번은 Finder 에서 우클릭 \u003e 열기",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/CCLogcat-v0.5.8",
     "history":  [
+                    {
+                        "version":  "0.5.7",
+                        "published":  "2026-12-10",
+                        "summary":  [
+                                        "파일 열기: 로그캣이 아닌 줄이 섞인 txt 도 처음부터 끝까지 전부 표시, PowerShell 로 저장한(UTF-16) 로그도 정상 표시",
+                                        "파일 탐색기: 진행 표시만 계속 돌고 목록이 안 나오던 문제 수정",
+                                        "파일 탐색기: root(su) 모드에서 \"su: invalid uid/gid \u0027-c\u0027\" 오류 수정, 처음 여는 폴더를 / 로"
+                                    ]
+                    },
                     {
                         "version":  "0.5.6",
                         "published":  "2026-12-09",
@@ -80,37 +88,28 @@
                                         "라이선스 정리: CCLogcat 라이선스(프리웨어, © blacktip) + 사용한 오픈소스 전체의 저작권 표시·라이선스 전문 고지",
                                         "앱 [정보] 탭 · 도구 메뉴에 [라이선스 · 오픈소스 고지]"
                                     ]
-                    },
-                    {
-                        "version":  "0.4.20",
-                        "published":  "2026-11-20",
-                        "summary":  [
-                                        "프로세스 모니터: 찾기 칸에서 여러 이름을 a|b 로 (다른 필터 칸과 같은 규칙)",
-                                        "그래프에 고른 프로세스를 이름으로 추적: 기기를 껐다 켜서 PID 가 바뀌어도 같은 선으로 이어서 그림",
-                                        "화면 고정이 그래프에도 적용: 고정한 순간 그대로 멈추고, 풀면 그동안 흐른 시간만큼 지나간 지금 시점으로"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.7/CCLogcat-Setup-0.5.7.exe",
-                      "sha256":  "b6cf0099f58577633f9105ab5b48f67ea9ebcaf92e3bb73928e4caef269f9e6c",
-                      "size":  7052486
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/CCLogcat-Setup-0.5.8.exe",
+                      "sha256":  "805eeb908672bfb310e2c8bf11cba3687e7b4cfc40dbcc7de2488a3321c9385c",
+                      "size":  7053993
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.7/CCLogcat-Setup-0.5.7.exe",
-                                           "sha256":  "b6cf0099f58577633f9105ab5b48f67ea9ebcaf92e3bb73928e4caef269f9e6c",
-                                           "size":  7052486
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/CCLogcat-Setup-0.5.8.exe",
+                                           "sha256":  "805eeb908672bfb310e2c8bf11cba3687e7b4cfc40dbcc7de2488a3321c9385c",
+                                           "size":  7053993
                                        },
                        "linux-x64":  {
-                                         "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.7/cclogcat_0.5.7_amd64.deb",
-                                         "sha256":  "6058492edf7e092e5c94b439baa4d228d3b8f3dc9d534bc8b5b53957caa61cae",
-                                         "size":  5676084
+                                         "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/cclogcat_0.5.8_amd64.deb",
+                                         "sha256":  "663a6ce186a853e3070666b9a1bfc08dfcda5632110b31b290f65a03a804bfd1",
+                                         "size":  5678624
                                      },
                        "macos-universal":  {
-                                               "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.7/CCLogcat-0.5.7-macos-universal.dmg",
-                                               "sha256":  "e1a416dc40dc75afcb053d2bb2fb581f324a9a5aa77458b3aa8d6a0091d03a9b",
-                                               "size":  15220700
+                                               "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/CCLogcat-0.5.8-macos-universal.dmg",
+                                               "sha256":  "171f10e96380343924689e338c7912acbaa68d91e780c7d92bc233420d30c791",
+                                               "size":  15229299
                                            }
                    }
 }
