@@ -1,0 +1,52 @@
+{
+    "schema":  1,
+    "app":  "SnackShell",
+    "version":  "0.4.2",
+    "tag":  "SnackShell-v0.4.2",
+    "published":  "2026-12-10",
+    "summary":  [
+                    "사이드바 맨 위 앱 이름이 이전 이름(TC Craft)으로 남아 있던 것을 SnackShell로 고쳤습니다"
+                ],
+    "notes":  "## 0.4.2\n### 요약\n- 사이드바 맨 위 앱 이름이 이전 이름(TC Craft)으로 남아 있던 것을 SnackShell로 고쳤습니다\n\n### Fixed\n- 사이드바 앱 이름: 왼쪽 사이드바 상단 로고 옆 제목을 \"TC Craft\"에서 \"SnackShell\"로 바꿨습니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.4.2",
+    "history":  [
+                    {
+                        "version":  "0.4.1",
+                        "published":  "2026-12-10",
+                        "summary":  [
+                                        "도움말 \u003e 오픈소스 라이선스에서 함께 배포하는 오픈소스 구성 요소의 고지를 볼 수 있습니다",
+                                        "정보 창 등의 소개 문구를 정리했습니다",
+                                        "같은 폴더에서 Ctrl+C → Ctrl+V 하면 탐색기처럼 사본을 만듭니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.4.0",
+                        "published":  "2026-12-09",
+                        "summary":  [
+                                        "앱 이름이 TotalCommanderCraft에서 SnackShell로 바뀌었습니다",
+                                        "기존 설정, 즐겨찾기, AI 대화 기록은 처음 실행할 때 자동으로 옮겨집니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.14",
+                        "published":  "2026-12-08",
+                        "summary":  [
+                                        "AI 도우미가 설치된 7-Zip으로 압축하고 풀 수 있습니다",
+                                        "휴지통보다 큰 파일을 지울 때 알 수 없는 오류 코드(0x80270027) 대신 이유를 알려 주고 영구 삭제할지 묻습니다"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.4.2/SnackShell-Setup-0.4.2.exe",
+                      "sha256":  "614651c58069f79974d25193bc5a07a3a0a1c8a296c8eb024fc91ec31055109c",
+                      "size":  13544175
+                  },
+    "platforms":  {
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.4.2/snackshell_0.4.2_amd64.deb",
+                                           "sha256":  "9852b7e899355fdd4baa328479957c2c381ad21a42bd1b0b7057690c4666a979",
+                                           "size":  26293468
+                                       }
+                  }
+}
