@@ -1,0 +1,45 @@
+{
+    "schema":  1,
+    "app":  "SnackShell",
+    "version":  "0.4.1",
+    "tag":  "SnackShell-v0.4.1",
+    "published":  "2026-12-10",
+    "summary":  [
+                    "도움말 \u003e 오픈소스 라이선스에서 함께 배포하는 오픈소스 구성 요소의 고지를 볼 수 있습니다",
+                    "정보 창 등의 소개 문구를 정리했습니다",
+                    "같은 폴더에서 Ctrl+C → Ctrl+V 하면 탐색기처럼 사본을 만듭니다"
+                ],
+    "notes":  "## 0.4.1\n### 요약\n- 도움말 \u003e 오픈소스 라이선스에서 함께 배포하는 오픈소스 구성 요소의 고지를 볼 수 있습니다\n- 정보 창 등의 소개 문구를 정리했습니다\n- 같은 폴더에서 Ctrl+C → Ctrl+V 하면 탐색기처럼 사본을 만듭니다\n\n### Added\n- 오픈소스 라이선스 고지: 도움말 메뉴에 \"오픈소스 라이선스\"를 추가했습니다. Qt 6(LGPLv3, 수정 없이 동적 링크, 소스 받는 곳과 라이브러리 교체 방법 포함), Qt 안의 제3자 코드, miniz, GCC·MinGW-w64 런타임(Windows), OpenSSL·ICU·번들 시스템 라이브러리(Linux)의 라이선스 전문을 앱 안에서 볼 수 있고, \"Qt 정보\" 버튼도 있습니다\n- 같은 고지 파일이 설치 폴더의 licenses\\(Windows), /opt/snackshell/licenses(Linux)에도 들어갑니다. Linux 패키지는 /usr/share/doc/snackshell/copyright도 갖습니다\n\n### Fixed\n- 같은 폴더 붙여넣기: 같은 폴더에서 Ctrl+C → Ctrl+V 하면 아무 일도 없던 문제를 고쳤습니다. 이제 Windows 탐색기처럼 \u0027이름 - 복사본\u0027, \u0027이름 - 복사본 (2)\u0027 사본을 만듭니다(파일·폴더 모두). Shift+F5(같은 폴더에 복사)의 기본 이름도 같은 방식으로 바꿨고, 클립보드에 파일이 없을 때나 같은 폴더로 잘라내기-붙여넣기 할 때는 상태 표시줄에 이유를 알려 줍니다\n\n### Changed\n- 정보 창, 단축키 창 제목, 설정의 정렬 이름, 설치 정보와 바로 가기 설명에서 다른 제품 이름을 빼고 SnackShell 자체 설명으로 바꿨습니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.4.1",
+    "history":  [
+                    {
+                        "version":  "0.4.0",
+                        "published":  "2026-12-09",
+                        "summary":  [
+                                        "앱 이름이 TotalCommanderCraft에서 SnackShell로 바뀌었습니다",
+                                        "기존 설정, 즐겨찾기, AI 대화 기록은 처음 실행할 때 자동으로 옮겨집니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.14",
+                        "published":  "2026-12-08",
+                        "summary":  [
+                                        "AI 도우미가 설치된 7-Zip으로 압축하고 풀 수 있습니다",
+                                        "휴지통보다 큰 파일을 지울 때 알 수 없는 오류 코드(0x80270027) 대신 이유를 알려 주고 영구 삭제할지 묻습니다"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.4.1/SnackShell-Setup-0.4.1.exe",
+                      "sha256":  "08250de5371719575393e78461b0b1dfc0a551148ab183cac1a0114bb90c394a",
+                      "size":  13544057
+                  },
+    "platforms":  {
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.4.1/snackshell_0.4.1_amd64.deb",
+                                           "sha256":  "296c08adae1e0d55f876f00f7e45fde8cf73d48ef45bae0b8c853bf2a193f46b",
+                                           "size":  26290632
+                                       }
+                  }
+}
