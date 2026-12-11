@@ -1,0 +1,34 @@
+{
+    "schema":  1,
+    "app":  "SnackView",
+    "version":  "1.3.0",
+    "tag":  "SnackView-v1.3.0",
+    "published":  "2026-12-11",
+    "summary":  [
+                    "즐겨찾기 폴더: 자주 가는 폴더를 등록해 두고 한 번에 이동"
+                ],
+    "notes":  "## SnackView 1.3.0\r\n\r\n### 요약\r\n- 즐겨찾기 폴더: 자주 가는 폴더를 등록해 두고 한 번에 이동\r\n\r\n### 즐겨찾기\r\n- 왼쪽 폴더 트리 위 \u0027즐겨찾기\u0027 영역 — 클릭하면 그 폴더로 이동, 제목을 누르면 접기/펴기\r\n- 등록·해제: 주소창 오른쪽 ☆ 버튼 또는 Ctrl+D, 폴더 오른쪽 클릭 \u0027즐겨찾기에 추가\u0027, 폴더를 즐겨찾기 영역으로 끌어다 놓기(탐색기에서도)\r\n- 관리: 항목 오른쪽 클릭 — 열기, 파일 관리자에서 열기, 이름 바꾸기, 위로/아래로, 제거. 끌어서 순서 바꾸기\r\n- 빠른 이동: 메뉴 \u0027즐겨찾기(B)\u0027, Ctrl+1 ~ Ctrl+9 (목록 화면에서)\r\n- 지금 보는 폴더가 즐겨찾기에 있으면 강조, 주소창 ☆이 ★로 바뀜\r\n- 연결되지 않은 폴더(네트워크·USB)는 흐리게 표시, 누르면 제거할지 물음 (자동으로 지우지 않음)\r\n- 여러 뷰어 창이 같은 목록을 공유 (다른 창에서 바꾸면 창을 다시 볼 때 반영)\r\n\r\n### 설치\r\n- Windows: SnackView-Setup-1.3.0.exe (앱 안 업데이트로도 설치됨)\r\n- Ubuntu/Debian: sudo apt install ./snackview_1.3.0_amd64.deb",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackView-v1.3.0",
+    "history":  [
+                    {
+                        "version":  "1.2.5",
+                        "published":  "2026-12-02",
+                        "summary":  [
+                                        "동영상 재생 화면이 \u0027응답 없음\u0027이 되던 문제 수정 (Windows)"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.3.0/SnackView-Setup-1.3.0.exe",
+                      "sha256":  "af072d7fe9956724e2c616be54cf3306c44c4aeb14c4afb6323436027d47a926",
+                      "size":  22243979
+                  },
+    "platforms":  {
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackView-v1.3.0/snackview_1.3.0_amd64.deb",
+                                           "sha256":  "605cc0c792fa9f6c902e69f45e43e4dffc9b55cea20222c39328f8d0d9369a1f",
+                                           "size":  40084552
+                                       }
+                  }
+}
