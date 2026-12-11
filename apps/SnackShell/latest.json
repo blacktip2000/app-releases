@@ -1,15 +1,23 @@
 {
     "schema":  1,
     "app":  "SnackShell",
-    "version":  "0.4.2",
-    "tag":  "SnackShell-v0.4.2",
-    "published":  "2026-12-10",
+    "version":  "0.5.0",
+    "tag":  "SnackShell-v0.5.0",
+    "published":  "2026-12-11",
     "summary":  [
-                    "사이드바 맨 위 앱 이름이 이전 이름(TC Craft)으로 남아 있던 것을 SnackShell로 고쳤습니다"
+                    "자주 쓰는 앱이나 명령 묶음을 사용자 도구로 등록해 사이드바·메뉴·단축키로 바로 실행할 수 있습니다",
+                    "사이드바 도구 목록에 보일 항목을 설정에서 직접 고릅니다 (기본은 5개만)"
                 ],
-    "notes":  "## 0.4.2\n### 요약\n- 사이드바 맨 위 앱 이름이 이전 이름(TC Craft)으로 남아 있던 것을 SnackShell로 고쳤습니다\n\n### Fixed\n- 사이드바 앱 이름: 왼쪽 사이드바 상단 로고 옆 제목을 \"TC Craft\"에서 \"SnackShell\"로 바꿨습니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.4.2",
+    "notes":  "## 0.5.0\n### 요약\n- 자주 쓰는 앱이나 명령 묶음을 사용자 도구로 등록해 사이드바·메뉴·단축키로 바로 실행할 수 있습니다\n- 사이드바 도구 목록에 보일 항목을 설정에서 직접 고릅니다 (기본은 5개만)\n\n### Added\n- 사용자 도구 (설정 \u003e 도구 \u003e 새 도구, 또는 사이드바 \"+ 도구 추가\")\n  - 앱 실행: 프로그램 + 인자\n  - 명령 순서 실행: 한 줄 = 한 단계, 실패하면 멈춤(선택), 셸 선택(cmd / PowerShell / sh / bash)\n  - 변수: %P 현재 경로, %N 커서 파일 이름, %F 커서 파일 전체 경로, %S 선택 파일들, %T 반대쪽 경로, %L 선택 목록 파일, %? 실행 때 묻기\n  - 실행 방식: 출력 패널 / 터미널 창 / 숨김, 실행 전 확인, 끝나면 새로 고침, 단축키, 대상 OS\n- 도구 출력 패널: 단계별 출력과 종료 코드를 실시간으로 보여 주고 중지할 수 있습니다\n- 메뉴 도구(T): 사용자 도구 목록, 새 도구, 도구 관리\n- 도구 목록 가져오기/내보내기(JSON)로 다른 PC와 공유\n\n### Changed\n- 사이드바 도구 목록을 설정 \u003e 도구에서 체크·순서 변경·구분선으로 구성합니다. 기본으로 AI 도우미, 파일 찾기, 다중 이름 바꾸기, 폴더 동기화, 명령 프롬프트만 보입니다 (숨긴 명령도 메뉴와 단축키로는 그대로 쓸 수 있습니다)\n\n### Fixed\n- 테마를 바꾸면 사이드바 도구 목록에서 AI 도우미가 빠지던 문제",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.0",
     "history":  [
+                    {
+                        "version":  "0.4.2",
+                        "published":  "2026-12-10",
+                        "summary":  [
+                                        "사이드바 맨 위 앱 이름이 이전 이름(TC Craft)으로 남아 있던 것을 SnackShell로 고쳤습니다"
+                                    ]
+                    },
                     {
                         "version":  "0.4.1",
                         "published":  "2026-12-10",
@@ -37,16 +45,11 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.4.2/SnackShell-Setup-0.4.2.exe",
-                      "sha256":  "614651c58069f79974d25193bc5a07a3a0a1c8a296c8eb024fc91ec31055109c",
-                      "size":  13544175
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.0/SnackShell-Setup-0.5.0.exe",
+                      "sha256":  "dfb19dbc812f9dfaacd22da03a0554d84b11d8589d814c404db93ab429d296fd",
+                      "size":  13617581
                   },
     "platforms":  {
-                      "linux-x86_64":  {
-                                           "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.4.2/snackshell_0.4.2_amd64.deb",
-                                           "sha256":  "9852b7e899355fdd4baa328479957c2c381ad21a42bd1b0b7057690c4666a979",
-                                           "size":  26293468
-                                       }
+
                   }
 }
