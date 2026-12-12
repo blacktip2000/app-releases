@@ -3,7 +3,7 @@
     "app":  "SnackShell",
     "version":  "0.5.1",
     "tag":  "SnackShell-v0.5.1",
-    "published":  "2026-12-11",
+    "published":  "2026-12-12",
     "summary":  [
                     "사용자 도구에 배치 파일(.bat/.cmd), PowerShell(.ps1), 셸 스크립트(.sh)를 넣으면 Windows Terminal에서 실행됩니다"
                 ],
@@ -57,6 +57,11 @@
                       "size":  13620214
                   },
     "platforms":  {
-
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.1/snackshell_0.5.1_amd64.deb",
+                                           "sha256":  "a449c2c3930c40990c44d559cb398ab9ca87d97ec96c215a1f162e89d7b75470",
+                                           "size":  26373520
+                                       }
                   }
 }
