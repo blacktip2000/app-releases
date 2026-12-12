@@ -5,6 +5,10 @@
     "ko": "이 앱을 써 주셔서 고맙습니다. 시간을 아껴 드렸다면 커피 한 잔으로 응원해 주세요.",
     "en": "Thank you for using this app. If it saves you time, a coffee keeps it going."
   },
+  "intro": {
+    "ko": "{app은는} 무료이고, 아래 분들 덕분에 계속 좋아지고 있어요.\n커피 한 잔으로 응원해 주세요.\n모두 감사합니다.",
+    "en": "{app} is free, and it keeps getting better thanks to the people below.\nA coffee would mean a lot.\nThank you all."
+  },
   "benefits": {
     "ko": [
       "후원자 목록에 이름 등재 (원하시면 익명)",
