@@ -1,16 +1,25 @@
 {
     "schema":  1,
     "app":  "DownloadManager",
-    "version":  "0.2.5",
-    "tag":  "DownloadManager-v0.2.5",
+    "version":  "0.2.6",
+    "tag":  "DownloadManager-v0.2.6",
     "published":  "2026-12-12",
     "summary":  [
-                    "다운로드 추가 창에서 최근에 저장했던 폴더를 골라 쓸 수 있습니다. 저장 폴더 칸 옆 ▼ 버튼을 누르면 최근 순으로 최대 10개가 나옵니다.",
-                    "지금 없는 폴더는 흐리게 표시되며, 골라도 받을 때 새로 만들어집니다. 오른쪽 클릭으로 목록에서 빼거나 \"목록 지우기\"로 모두 지울 수 있습니다."
+                    "받은 파일이 옮겨졌거나 지워진 완료 항목을 목록에서 흐리게 표시하고 상태를 \"파일 없음\"으로 보여 줍니다. 창을 열거나 다시 띄울 때 한 번 확인합니다.",
+                    "툴바 오른쪽에 [♥ Thank you] 버튼이 생겼습니다. 앱이 도움이 되셨다면 Ko-fi 로 응원해 주세요. 후원자 목록 등재, 기능 제안 우선 검토, 콜라보 요청이 가능합니다(후원 메시지에 앱 이름을 적어 주세요).",
+                    "라이선스가 GNU GPL v3 로 바뀌었습니다. 정보(?) 창에서 라이선스를 볼 수 있습니다."
                 ],
-    "notes":  "### 요약\n- 다운로드 추가 창에서 최근에 저장했던 폴더를 골라 쓸 수 있습니다. 저장 폴더 칸 옆 ▼ 버튼을 누르면 최근 순으로 최대 10개가 나옵니다.\n- 지금 없는 폴더는 흐리게 표시되며, 골라도 받을 때 새로 만들어집니다. 오른쪽 클릭으로 목록에서 빼거나 \"목록 지우기\"로 모두 지울 수 있습니다.\n\n### 이전 버전 요약\nv0.2.4\n- 완료 후 동작을 여러 개 순서대로 실행할 수 있습니다(예: 압축 풀기 → 폴더로 이동). \"폴더로 이동\" 동작이 추가되었습니다.\n- 받는 중에 저장 위치를 다른 드라이브로 바꾸면 모든 다운로드가 몇 분간 멈추던 문제를 고쳤습니다.\n- 시크릿 창의 다운로드가 앱으로 넘어오지 않던 문제를 고쳤습니다.\nv0.2.3\n- 일부 사이트(APKPure·uptodown 등)에서 인증서 오류(\"self signed certificate in certificate chain\", \"unable to get local issuer certificate\")로 다운로드가 시작되지 않고 재시도만 반복하던 문제를 고쳤습니다.\nv0.2.2\n- 다운로드할 때 뜨는 저장 위치 창이 브라우저 등 다른 창 아래에 숨던 문제를 고쳤습니다. 이제 맨 앞에 뜹니다.\n- 시크릿 창의 다운로드도 앱이 받습니다(확장 설정에서 \"시크릿 모드에서 허용\"을 켜야 함).",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.2.5",
+    "notes":  "### 요약\n- 받은 파일이 옮겨졌거나 지워진 완료 항목을 목록에서 흐리게 표시하고 상태를 \"파일 없음\"으로 보여 줍니다. 창을 열거나 다시 띄울 때 한 번 확인합니다.\n- 툴바 오른쪽에 [♥ Thank you] 버튼이 생겼습니다. 앱이 도움이 되셨다면 Ko-fi 로 응원해 주세요. 후원자 목록 등재, 기능 제안 우선 검토, 콜라보 요청이 가능합니다(후원 메시지에 앱 이름을 적어 주세요).\n- 라이선스가 GNU GPL v3 로 바뀌었습니다. 정보(?) 창에서 라이선스를 볼 수 있습니다.\n\n### 이전 버전 요약\nv0.2.5\n- 다운로드 추가 창에서 최근에 저장했던 폴더를 골라 쓸 수 있습니다. 저장 폴더 칸 옆 ▼ 버튼을 누르면 최근 순으로 최대 10개가 나옵니다.\n- 지금 없는 폴더는 흐리게 표시되며, 골라도 받을 때 새로 만들어집니다. 오른쪽 클릭으로 목록에서 빼거나 \"목록 지우기\"로 모두 지울 수 있습니다.\nv0.2.4\n- 완료 후 동작을 여러 개 순서대로 실행할 수 있습니다(예: 압축 풀기 → 폴더로 이동). \"폴더로 이동\" 동작이 추가되었습니다.\n- 받는 중에 저장 위치를 다른 드라이브로 바꾸면 모든 다운로드가 몇 분간 멈추던 문제를 고쳤습니다.\n- 시크릿 창의 다운로드가 앱으로 넘어오지 않던 문제를 고쳤습니다.\nv0.2.3\n- 일부 사이트(APKPure·uptodown 등)에서 인증서 오류(\"self signed certificate in certificate chain\", \"unable to get local issuer certificate\")로 다운로드가 시작되지 않고 재시도만 반복하던 문제를 고쳤습니다.",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.2.6",
     "history":  [
+                    {
+                        "version":  "0.2.5",
+                        "published":  "2026-12-12",
+                        "summary":  [
+                                        "다운로드 추가 창에서 최근에 저장했던 폴더를 골라 쓸 수 있습니다. 저장 폴더 칸 옆 ▼ 버튼을 누르면 최근 순으로 최대 10개가 나옵니다.",
+                                        "지금 없는 폴더는 흐리게 표시되며, 골라도 받을 때 새로 만들어집니다. 오른쪽 클릭으로 목록에서 빼거나 \"목록 지우기\"로 모두 지울 수 있습니다."
+                                    ]
+                    },
                     {
                         "version":  "0.2.4",
                         "published":  "2026-12-10",
@@ -87,27 +96,18 @@
                                         "카테고리 기능 삭제",
                                         "브라우저에서 가져갈 때 브라우저의 저장 창·다운로드 창이 뜨지 않도록"
                                     ]
-                    },
-                    {
-                        "version":  "0.1.0",
-                        "published":  "2026-11-29",
-                        "summary":  [
-                                        "첫 릴리스: 구간을 동적으로 나눠 여러 연결로 받는 HTTP/HTTPS 다운로드 매니저",
-                                        "Chrome / Edge 확장으로 브라우저 다운로드를 자동으로 가져오기",
-                                        "시작 시 자동 업데이트 확인"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.5/DownloadManager-Setup-0.2.5.exe",
-                      "sha256":  "61f34ce67b3380fc0c00a8209aa96f65efb52749d2e7683f455ca16ac486aef2",
-                      "size":  4085263
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.6/DownloadManager-Setup-0.2.6.exe",
+                      "sha256":  "6947d6b0de32884c480a187bcd62618c19a4c487407290b608fa2ca76a9584dc",
+                      "size":  4114484
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.5/DownloadManager-Setup-0.2.5.exe",
-                                           "sha256":  "61f34ce67b3380fc0c00a8209aa96f65efb52749d2e7683f455ca16ac486aef2",
-                                           "size":  4085263
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.6/DownloadManager-Setup-0.2.6.exe",
+                                           "sha256":  "6947d6b0de32884c480a187bcd62618c19a4c487407290b608fa2ca76a9584dc",
+                                           "size":  4114484
                                        }
                    }
 }
