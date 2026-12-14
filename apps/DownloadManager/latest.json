@@ -1,18 +1,29 @@
 {
     "schema":  1,
     "app":  "DownloadManager",
-    "version":  "0.2.10",
-    "tag":  "DownloadManager-v0.2.10",
+    "version":  "0.2.11",
+    "tag":  "DownloadManager-v0.2.11",
     "published":  "2026-12-15",
     "summary":  [
-                    "설정 \u003e 브라우저 연동에 \"지정한 파일 형식만 가져오기\" 옵션을 넣었습니다(기본 꺼짐). 끄면 지금처럼 모든 다운로드를 가져옵니다.",
-                    "켜면 동영상·음악·압축 파일·프로그램·디스크 이미지·문서·이미지 중 고른 종류(와 직접 적은 확장자)의 파일만 앱으로 받고, 나머지는 브라우저가 그대로 받습니다.",
-                    "저장 위치를 바꿔 다른 드라이브로 파일을 옮기는 동안 목록에 \"파일 옮기는 중\"과 진행률을 보여 줍니다.",
-                    "브라우저 확장도 바뀌었으니 chrome://extensions (Edge 는 edge://extensions)에서 DownloadManager 확장을 새로고침해 주세요."
+                    "설정 \u003e 브라우저 연동에 \"이 키를 누른 채 다운로드하면 브라우저가 받음\" 옵션을 넣었습니다(Alt·Ctrl·Shift 중 선택, 기본은 사용 안 함). 고른 키를 누른 채 다운로드를 누르면 앱 대신 브라우저가 받습니다.",
+                    "\"가져오지 않을 사이트\"가 다운로드를 누른 페이지에도 적용됩니다. 예를 들어 youtube.com 을 적으면 YouTube 페이지에서 시작한 다운로드는 브라우저가 받습니다.",
+                    "Brave(와 Vivaldi)에서도 확장을 쓸 수 있습니다. brave://extensions 에서 설치 폴더의 browser 폴더를 로드하세요.",
+                    "Firefox 확장(시험판)을 넣었습니다. 아직 서명 전이라 about:debugging 에서 browser-firefox 폴더의 manifest.json 을 임시로 로드해야 합니다.",
+                    "확장이 0.2.11 로 바뀌었습니다. chrome://extensions 에서 DownloadManager 를 새로고침하세요."
                 ],
-    "notes":  "### 요약\n- 설정 \u003e 브라우저 연동에 \"지정한 파일 형식만 가져오기\" 옵션을 넣었습니다(기본 꺼짐). 끄면 지금처럼 모든 다운로드를 가져옵니다.\n- 켜면 동영상·음악·압축 파일·프로그램·디스크 이미지·문서·이미지 중 고른 종류(와 직접 적은 확장자)의 파일만 앱으로 받고, 나머지는 브라우저가 그대로 받습니다.\n- 저장 위치를 바꿔 다른 드라이브로 파일을 옮기는 동안 목록에 \"파일 옮기는 중\"과 진행률을 보여 줍니다.\n- 브라우저 확장도 바뀌었으니 chrome://extensions (Edge 는 edge://extensions)에서 DownloadManager 확장을 새로고침해 주세요.\n\n### 이전 버전 요약\nv0.2.9\n- 설정 \u003e 다운로드에 \"마지막으로 저장한 폴더를 기본 폴더로 사용\" 옵션을 넣었습니다(기본 꺼짐).\n- 켜면 [다운로드 추가] 창이 마지막으로 저장한 폴더에서 시작합니다. 위치를 고르는 동안 미리 받는 파일도 그 폴더로 받습니다.\n- 창 없이 바로 받는 다운로드는 지금처럼 기본 저장 폴더를 씁니다. 마지막 폴더가 없어졌으면(빠진 USB 등) 기본 저장 폴더로 돌아갑니다.\nv0.2.8\n- Thank you 창 첫 문구를 \"DownloadManager는 무료이고, 아래 분들 덕분에 계속 좋아지고 있어요\"로 바꿨습니다.\n- Thank you 후원 창에 후원 정보 입력란을 넣었습니다. 앱 이름은 자동으로 들어가고, 후원자 목록에서 익명을 원하는지와 콜라보용 GitHub 아이디(선택)를 적을 수 있습니다.\n- [Ko-fi에서 커피 한 잔 후원하기]를 누르면 입력한 내용이 한 줄 메시지로 복사됩니다. Ko-fi 메시지 칸에 붙여넣기(Ctrl+V)만 하면 됩니다.\n- 콜라보 안내 문구를 \"콜라보 요청 가능: 소스 공유, 이슈 등재, 기능 추가\"로 바꿨습니다.\nv0.2.7\n- 화면 디자인을 새로 바꿨습니다. 글자가 커지고(기본 18px), 어두운 바탕에 둥근 카드와 파란 강조색을 쓰는 테마로 바뀌어 한눈에 보기 쉬워졌습니다. 밝은 테마도 같은 스타일입니다.\n- 왼쪽 사이드바에 앱 이름, [+ URL 추가], 필터와 개수, 전체 속도·속도 제한, Thank you·설정·정보를 모았습니다. 사이드바 위쪽 « 버튼이나 Ctrl+B 로 아이콘만 보이게 접을 수 있습니다.\n- 목록의 진행 막대와 상태가 색으로 구분되어(받는 중 파랑, 완료 초록, 일시정지 주황, 실패 빨강) 상태를 바로 알 수 있습니다.\n- Thank you 후원 창 디자인을 다듬었습니다.",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.2.10",
+    "notes":  "### 요약\n\n- 설정 \u003e 브라우저 연동에 \"이 키를 누른 채 다운로드하면 브라우저가 받음\" 옵션을 넣었습니다(Alt·Ctrl·Shift 중 선택, 기본은 사용 안 함). 고른 키를 누른 채 다운로드를 누르면 앱 대신 브라우저가 받습니다.\n- \"가져오지 않을 사이트\"가 다운로드를 누른 페이지에도 적용됩니다. 예를 들어 youtube.com 을 적으면 YouTube 페이지에서 시작한 다운로드는 브라우저가 받습니다.\n- Brave(와 Vivaldi)에서도 확장을 쓸 수 있습니다. brave://extensions 에서 설치 폴더의 browser 폴더를 로드하세요.\n- Firefox 확장(시험판)을 넣었습니다. 아직 서명 전이라 about:debugging 에서 browser-firefox 폴더의 manifest.json 을 임시로 로드해야 합니다.\n- 확장이 0.2.11 로 바뀌었습니다. chrome://extensions 에서 DownloadManager 를 새로고침하세요.\n\n### 이전 버전 요약\nv0.2.10\n- 설정 \u003e 브라우저 연동에 \"지정한 파일 형식만 가져오기\" 옵션을 넣었습니다(기본 꺼짐). 끄면 지금처럼 모든 다운로드를 가져옵니다.\n- 켜면 동영상·음악·압축 파일·프로그램·디스크 이미지·문서·이미지 중 고른 종류(와 직접 적은 확장자)의 파일만 앱으로 받고, 나머지는 브라우저가 그대로 받습니다.\n- 저장 위치를 바꿔 다른 드라이브로 파일을 옮기는 동안 목록에 \"파일 옮기는 중\"과 진행률을 보여 줍니다.\n- 브라우저 확장도 바뀌었으니 chrome://extensions (Edge 는 edge://extensions)에서 DownloadManager 확장을 새로고침해 주세요.\nv0.2.9\n- 설정 \u003e 다운로드에 \"마지막으로 저장한 폴더를 기본 폴더로 사용\" 옵션을 넣었습니다(기본 꺼짐).\n- 켜면 [다운로드 추가] 창이 마지막으로 저장한 폴더에서 시작합니다. 위치를 고르는 동안 미리 받는 파일도 그 폴더로 받습니다.\n- 창 없이 바로 받는 다운로드는 지금처럼 기본 저장 폴더를 씁니다. 마지막 폴더가 없어졌으면(빠진 USB 등) 기본 저장 폴더로 돌아갑니다.\nv0.2.8\n- Thank you 창 첫 문구를 \"DownloadManager는 무료이고, 아래 분들 덕분에 계속 좋아지고 있어요\"로 바꿨습니다.\n- Thank you 후원 창에 후원 정보 입력란을 넣었습니다. 앱 이름은 자동으로 들어가고, 후원자 목록에서 익명을 원하는지와 콜라보용 GitHub 아이디(선택)를 적을 수 있습니다.\n- [Ko-fi에서 커피 한 잔 후원하기]를 누르면 입력한 내용이 한 줄 메시지로 복사됩니다. Ko-fi 메시지 칸에 붙여넣기(Ctrl+V)만 하면 됩니다.\n- 콜라보 안내 문구를 \"콜라보 요청 가능: 소스 공유, 이슈 등재, 기능 추가\"로 바꿨습니다.",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/DownloadManager-v0.2.11",
     "history":  [
+                    {
+                        "version":  "0.2.10",
+                        "published":  "2026-12-15",
+                        "summary":  [
+                                        "설정 \u003e 브라우저 연동에 \"지정한 파일 형식만 가져오기\" 옵션을 넣었습니다(기본 꺼짐). 끄면 지금처럼 모든 다운로드를 가져옵니다.",
+                                        "켜면 동영상·음악·압축 파일·프로그램·디스크 이미지·문서·이미지 중 고른 종류(와 직접 적은 확장자)의 파일만 앱으로 받고, 나머지는 브라우저가 그대로 받습니다.",
+                                        "저장 위치를 바꿔 다른 드라이브로 파일을 옮기는 동안 목록에 \"파일 옮기는 중\"과 진행률을 보여 줍니다.",
+                                        "브라우저 확장도 바뀌었으니 chrome://extensions (Edge 는 edge://extensions)에서 DownloadManager 확장을 새로고침해 주세요."
+                                    ]
+                    },
                     {
                         "version":  "0.2.9",
                         "published":  "2026-12-14",
@@ -89,28 +100,18 @@
                         "summary":  [
                                         "브라우저에서는 열리는데 앱에서는 \"Connection was reset\" 으로 시작조차 못 하던 사이트도 받습니다. 회선이 사이트 이름을 보고 연결을 끊는 경우, 그 사이트만 사이트 이름을 암호화(ECH)해서 다시 연결합니다."
                                     ]
-                    },
-                    {
-                        "version":  "0.2.0",
-                        "published":  "2026-12-01",
-                        "summary":  [
-                                        "Claude 연동(MCP 서버 dm-mcp.exe): 채팅에서 파일 주소를 주면 앱이 저장·분할 다운로드·압축 풀기까지 알아서 처리",
-                                        "설치하면 Claude 데스크톱·Claude Code 설정에 자동 등록(제거하면 해제), 업데이트도 앱과 함께",
-                                        "외부 프로그램용 제어 API(추가·상태·목록·일시정지·재개·취소)와 명령행 /j \u003c요청.json\u003e",
-                                        "쿠키도 압축 암호처럼 암호화해서 저장"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.10/DownloadManager-Setup-0.2.10.exe",
-                      "sha256":  "646172d753979f0dc057fc4283b84acec1f20a1a10c4501ef22e55de2320d0f0",
-                      "size":  4136510
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.11/DownloadManager-Setup-0.2.11.exe",
+                      "sha256":  "6c543ef2e4f86c0e438392de0752e985c00a10a07c05aac08042fb3e4fcf9a7a",
+                      "size":  4140066
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.10/DownloadManager-Setup-0.2.10.exe",
-                                           "sha256":  "646172d753979f0dc057fc4283b84acec1f20a1a10c4501ef22e55de2320d0f0",
-                                           "size":  4136510
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/DownloadManager-v0.2.11/DownloadManager-Setup-0.2.11.exe",
+                                           "sha256":  "6c543ef2e4f86c0e438392de0752e985c00a10a07c05aac08042fb3e4fcf9a7a",
+                                           "size":  4140066
                                        }
                    }
 }
