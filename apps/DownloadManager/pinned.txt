@@ -1,0 +1,3 @@
+# Releases kept even after newer versions are published (publish.ps1 prune skips them).
+# One version per line. Add a version here when its release link is shared outside.
+0.2.9  # lamu.club 공유 글 (bo_table=D1005, wr_id=24868)

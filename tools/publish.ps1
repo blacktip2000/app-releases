@@ -46,7 +46,15 @@ function Remove-OldReleases {
     if ($LASTEXITCODE -ne 0) { throw "release $tag not found - refusing to prune" }
     $all = gh release list -R $Repo -L 1000 --json tagName | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0) { throw "gh release list failed" }
-    $old = @($all | ForEach-Object { $_.tagName } | Where-Object { $_ -like "$App-v*" -and $_ -ne $tag })
+    # Pinned versions (apps/<App>/pinned.txt, one version per line, # comments) are never pruned:
+    # their download links were shared outside (forums etc.) and must keep working.
+    $pinFile = Join-Path $root "apps\$App\pinned.txt"
+    $pinned = @()
+    if (Test-Path $pinFile) {
+        $pinned = @(Get-Content $pinFile -Encoding UTF8 | ForEach-Object { ($_ -replace '#.*$', '').Trim() } | Where-Object { $_ } | ForEach-Object { "$App-v$_" })
+    }
+    $old = @($all | ForEach-Object { $_.tagName } | Where-Object { $_ -like "$App-v*" -and $_ -ne $tag -and $pinned -notcontains $_ })
+    foreach ($p in $pinned) { Write-Host "  keep pinned release $p" }
     if (-not $old.Count) { Write-Host "  nothing to prune"; return }
     foreach ($t in $old) {
         gh release delete $t -R $Repo --yes 2>&1 | Out-Null
