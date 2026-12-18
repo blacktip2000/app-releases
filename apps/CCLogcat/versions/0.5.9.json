@@ -1,16 +1,23 @@
 {
     "schema":  1,
     "app":  "CCLogcat",
-    "version":  "0.5.8",
-    "tag":  "CCLogcat-v0.5.8",
-    "published":  "2026-12-10",
+    "version":  "0.5.9",
+    "tag":  "CCLogcat-v0.5.9",
+    "published":  "2026-12-18",
     "summary":  [
-                    "UID 가 이름(root, system, u0_a123 등)으로 찍힌 로그도 로그캣으로 해석, UID 컬럼 추가",
-                    "F4(또는 Ctrl+F)로 검색 칸에 가면 기존 검색어가 전체 선택돼 바로 새로 입력"
+                    "로그 저장 시 기본 파일 이름: log_yyyymmdd_HHmmss.log"
                 ],
-    "notes":  "### 요약\n- UID 가 이름(root, system, u0_a123 등)으로 찍힌 로그도 로그캣으로 해석, UID 컬럼 추가\n- F4(또는 Ctrl+F)로 검색 칸에 가면 기존 검색어가 전체 선택돼 바로 새로 입력\n\n### Fixed\n- logcat -v uid 형식 (bugreport 의 SYSTEM LOG 처럼 시간 뒤에 UID 가 오는 로그): UID 가 숫자면 해석됐지만 root · system · shell · u0_a123 같은 이름이면 줄 전체가 메시지로 들어갔음 → PID · TID · 레벨 · 태그로 나눠 표시\n- -v zone 처럼 시간 뒤에 시간대(+0900)가 붙은 로그도 해석\n\n### Added\n- UID 컬럼: 시간과 PID 사이. 로그에 UID 가 있는 탭에서만 자동으로 보이고, 일반 logcat(threadtime) 탭은 지금과 같음. 열 제목 우클릭 / 보기 메뉴에서 끄기 가능\n- 검색 단축키 F4 (Ctrl+F 와 같음). 검색 칸으로 갈 때 들어 있던 검색어를 전체 선택해서, 바로 타이핑하면 새 검색어로 바뀜\n\n### 이전 버전 요약\nv0.5.7\n- 파일 열기: 로그캣이 아닌 줄이 섞인 txt 도 처음부터 끝까지 전부 표시, PowerShell 로 저장한(UTF-16) 로그도 정상 표시\n- 파일 탐색기: 진행 표시만 계속 돌고 목록이 안 나오던 문제 수정\n- 파일 탐색기: root(su) 모드에서 \"su: invalid uid/gid \u0027-c\u0027\" 오류 수정, 처음 여는 폴더를 / 로\nv0.5.6\n- 기기 파일 탐색기 추가: 기기 카드 [파일] 또는 도구 \u003e 파일 탐색기\n- 더블클릭으로 열기 (로그 파일은 로그 탭, 텍스트는 메모장), PC 파일을 끌어다 놓아 기기로 복사, 자동 새로고침\nv0.5.5\n- macOS 판 추가: Apple Silicon·Intel 겸용 CCLogcat-0.5.5-macos-universal.dmg\n- 서명(공증) 없는 앱이라 처음 한 번은 Finder 에서 우클릭 \u003e 열기",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/CCLogcat-v0.5.8",
+    "notes":  "### 요약\n- 로그 저장 시 기본 파일 이름: log_yyyymmdd_HHmmss.log\n\n### Changed\n- 저장 기본 파일 이름: 저장하는 시각으로 미리 채움 (예: log_20261218_143015.log). 예전: all.log\n  - 필터된 줄 저장: log_20261218_143015_filtered.log, 북마크 저장: log_20261218_143015_bookmarks.log\n\n### 이전 버전 요약\nv0.5.8\n- UID 가 이름(root, system, u0_a123 등)으로 찍힌 로그도 로그캣으로 해석, UID 컬럼 추가\n- F4(또는 Ctrl+F)로 검색 칸에 가면 기존 검색어가 전체 선택돼 바로 새로 입력\nv0.5.7\n- 파일 열기: 로그캣이 아닌 줄이 섞인 txt 도 처음부터 끝까지 전부 표시, PowerShell 로 저장한(UTF-16) 로그도 정상 표시\n- 파일 탐색기: 진행 표시만 계속 돌고 목록이 안 나오던 문제 수정\n- 파일 탐색기: root(su) 모드에서 \"su: invalid uid/gid \u0027-c\u0027\" 오류 수정, 처음 여는 폴더를 / 로\nv0.5.6\n- 기기 파일 탐색기 추가: 기기 카드 [파일] 또는 도구 \u003e 파일 탐색기\n- 더블클릭으로 열기 (로그 파일은 로그 탭, 텍스트는 메모장), PC 파일을 끌어다 놓아 기기로 복사, 자동 새로고침",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/CCLogcat-v0.5.9",
     "history":  [
+                    {
+                        "version":  "0.5.8",
+                        "published":  "2026-12-10",
+                        "summary":  [
+                                        "UID 가 이름(root, system, u0_a123 등)으로 찍힌 로그도 로그캣으로 해석, UID 컬럼 추가",
+                                        "F4(또는 Ctrl+F)로 검색 칸에 가면 기존 검색어가 전체 선택돼 바로 새로 입력"
+                                    ]
+                    },
                     {
                         "version":  "0.5.7",
                         "published":  "2026-12-10",
@@ -80,36 +87,28 @@
                         "summary":  [
                                         "필터 줄 [초기화] 를 콤보박스로: 눌러서 어떤 초기화를 할지 고름 (옆의 ▼ 버튼 없앰)"
                                     ]
-                    },
-                    {
-                        "version":  "0.4.21",
-                        "published":  "2026-11-20",
-                        "summary":  [
-                                        "라이선스 정리: CCLogcat 라이선스(프리웨어, © blacktip) + 사용한 오픈소스 전체의 저작권 표시·라이선스 전문 고지",
-                                        "앱 [정보] 탭 · 도구 메뉴에 [라이선스 · 오픈소스 고지]"
-                                    ]
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/CCLogcat-Setup-0.5.8.exe",
-                      "sha256":  "805eeb908672bfb310e2c8bf11cba3687e7b4cfc40dbcc7de2488a3321c9385c",
-                      "size":  7053993
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.9/CCLogcat-Setup-0.5.9.exe",
+                      "sha256":  "3f069a9249e4fef9462d91aebe8151998ef155c50248b30043086d9ef2cc19dd",
+                      "size":  7053363
                   },
     "installers":  {
                        "windows-x64":  {
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/CCLogcat-Setup-0.5.8.exe",
-                                           "sha256":  "805eeb908672bfb310e2c8bf11cba3687e7b4cfc40dbcc7de2488a3321c9385c",
-                                           "size":  7053993
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.9/CCLogcat-Setup-0.5.9.exe",
+                                           "sha256":  "3f069a9249e4fef9462d91aebe8151998ef155c50248b30043086d9ef2cc19dd",
+                                           "size":  7053363
                                        },
                        "linux-x64":  {
-                                         "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/cclogcat_0.5.8_amd64.deb",
-                                         "sha256":  "663a6ce186a853e3070666b9a1bfc08dfcda5632110b31b290f65a03a804bfd1",
-                                         "size":  5678624
+                                         "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.9/cclogcat_0.5.9_amd64.deb",
+                                         "sha256":  "893802cc919a107a8a59702e46fe377c948f4eb09b179847157ec39d096e9bbd",
+                                         "size":  5677060
                                      },
                        "macos-universal":  {
-                                               "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.8/CCLogcat-0.5.8-macos-universal.dmg",
-                                               "sha256":  "171f10e96380343924689e338c7912acbaa68d91e780c7d92bc233420d30c791",
-                                               "size":  15229299
+                                               "url":  "https://github.com/blacktip2000/app-releases/releases/download/CCLogcat-v0.5.9/CCLogcat-0.5.9-macos-universal.dmg",
+                                               "sha256":  "a1a2f3b37d02781e376b9679d2081efc63ea8faa1c35cb940b45961656045926",
+                                               "size":  15230179
                                            }
                    }
 }
