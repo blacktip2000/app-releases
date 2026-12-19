@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "SnackShell",
-    "version":  "0.5.1",
-    "tag":  "SnackShell-v0.5.1",
-    "published":  "2026-12-12",
+    "version":  "0.5.2",
+    "tag":  "SnackShell-v0.5.2",
+    "published":  "2026-12-19",
     "summary":  [
-                    "사용자 도구에 배치 파일(.bat/.cmd), PowerShell(.ps1), 셸 스크립트(.sh)를 넣으면 Windows Terminal에서 실행됩니다"
+                    "왼쪽 사이드바의 드라이브에 마우스를 올리면 사용량 막대가 있는 툴팁이 바로 뜹니다"
                 ],
-    "notes":  "## 0.5.1\n### 요약\n- 사용자 도구에 배치 파일(.bat/.cmd), PowerShell(.ps1), 셸 스크립트(.sh)를 넣으면 Windows Terminal에서 실행됩니다\n\n### Fixed\n- 스크립트 도구 창이 안 뜨던 문제: 앱 실행 도구로 .bat이나 cmd를 지정하면 창 없이 실행되던 것을 고쳤습니다. 스크립트와 cmd·PowerShell 같은 셸은 Windows Terminal에서, Windows Terminal이 없으면 새 명령 창에서 실행됩니다\n- \"터미널 창\" 실행 방식: 명령 순서 도구를 터미널 창 방식으로 실행해도 창이 보이지 않던 문제를 고쳤습니다. 따옴표나 \u0026\u0026가 들어간 명령도 그대로 실행됩니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.1",
+    "notes":  "## 0.5.2\n### 요약\n- 왼쪽 사이드바의 드라이브에 마우스를 올리면 사용량 막대가 있는 툴팁이 바로 뜹니다\n\n### Added\n- 드라이브 사용량 툴팁: 드라이브 항목에 마우스를 올리는 즉시(지연 없이) 사용량 막대와 사용/전체/남은 공간, 파일 시스템을 보여 줍니다. 75% 이상은 주황, 90% 이상은 빨강으로 표시됩니다. 네트워크 드라이브는 용량을 읽는 동안 앱이 멈추지 않도록 따로 읽어 옵니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.2",
     "history":  [
+                    {
+                        "version":  "0.5.1",
+                        "published":  "2026-12-12",
+                        "summary":  [
+                                        "사용자 도구에 배치 파일(.bat/.cmd), PowerShell(.ps1), 셸 스크립트(.sh)를 넣으면 Windows Terminal에서 실행됩니다"
+                                    ]
+                    },
                     {
                         "version":  "0.5.0",
                         "published":  "2026-12-11",
@@ -52,16 +59,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.1/SnackShell-Setup-0.5.1.exe",
-                      "sha256":  "b4d3e53408fde9fede9a7276074ca601c576739608483d1ddba56e82885862f8",
-                      "size":  13620214
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.2/SnackShell-Setup-0.5.2.exe",
+                      "sha256":  "1bec340c612c8928fc6058507c5c0cfc6cfe4d1960fe48470492e7a15d755665",
+                      "size":  13625696
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.1/snackshell_0.5.1_amd64.deb",
-                                           "sha256":  "a449c2c3930c40990c44d559cb398ab9ca87d97ec96c215a1f162e89d7b75470",
-                                           "size":  26373520
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.2/snackshell_0.5.2_amd64.deb",
+                                           "sha256":  "5689c678ef4d0fdb0de5ab95df31ca518d80cedbdf8a5f122d99ebb19dfc090c",
+                                           "size":  26380628
                                        }
                   }
 }
