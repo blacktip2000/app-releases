@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "SnackShell",
-    "version":  "0.5.2",
-    "tag":  "SnackShell-v0.5.2",
-    "published":  "2026-12-19",
+    "version":  "0.5.3",
+    "tag":  "SnackShell-v0.5.3",
+    "published":  "2026-12-22",
     "summary":  [
-                    "왼쪽 사이드바의 드라이브에 마우스를 올리면 사용량 막대가 있는 툴팁이 바로 뜹니다"
+                    "Ctrl+←/→를 눌렀을 때 엑셀·워드 같은 문서 파일의 내부 파일이 열리던 문제를 고쳤습니다"
                 ],
-    "notes":  "## 0.5.2\n### 요약\n- 왼쪽 사이드바의 드라이브에 마우스를 올리면 사용량 막대가 있는 툴팁이 바로 뜹니다\n\n### Added\n- 드라이브 사용량 툴팁: 드라이브 항목에 마우스를 올리는 즉시(지연 없이) 사용량 막대와 사용/전체/남은 공간, 파일 시스템을 보여 줍니다. 75% 이상은 주황, 90% 이상은 빨강으로 표시됩니다. 네트워크 드라이브는 용량을 읽는 동안 앱이 멈추지 않도록 따로 읽어 옵니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.2",
+    "notes":  "## 0.5.3\n### 요약\n- Ctrl+←/→를 눌렀을 때 엑셀·워드 같은 문서 파일의 내부 파일이 열리던 문제를 고쳤습니다\n\n### Fixed\n- Ctrl+←/→: 커서가 폴더나 압축 파일이면 그 내용을, 그 밖의 파일(docx, xlsx, pptx, odt, ods, odp, epub 등)이면 현재 폴더를 해당 방향 패널에 보여 줍니다. 문서 내부를 보려면 지금처럼 Ctrl+PgDn을 쓰면 됩니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.3",
     "history":  [
+                    {
+                        "version":  "0.5.2",
+                        "published":  "2026-12-19",
+                        "summary":  [
+                                        "왼쪽 사이드바의 드라이브에 마우스를 올리면 사용량 막대가 있는 툴팁이 바로 뜹니다"
+                                    ]
+                    },
                     {
                         "version":  "0.5.1",
                         "published":  "2026-12-12",
@@ -59,16 +66,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.2/SnackShell-Setup-0.5.2.exe",
-                      "sha256":  "1bec340c612c8928fc6058507c5c0cfc6cfe4d1960fe48470492e7a15d755665",
-                      "size":  13625696
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.3/SnackShell-Setup-0.5.3.exe",
+                      "sha256":  "68c9f8cf68781d10e0ed1e8917116b2bfe2a9d80039b42b49372f9da32c5dfc7",
+                      "size":  13624903
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.2/snackshell_0.5.2_amd64.deb",
-                                           "sha256":  "5689c678ef4d0fdb0de5ab95df31ca518d80cedbdf8a5f122d99ebb19dfc090c",
-                                           "size":  26380628
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.3/snackshell_0.5.3_amd64.deb",
+                                           "sha256":  "68bc82b3bad4c5a110a0d90ababc26388adeacd0d967d1dfa8aea4d8c508e7b5",
+                                           "size":  26379136
                                        }
                   }
 }
