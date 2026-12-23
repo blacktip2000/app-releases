@@ -1,0 +1,88 @@
+{
+    "schema":  1,
+    "app":  "SnackShell",
+    "version":  "0.5.4",
+    "tag":  "SnackShell-v0.5.4",
+    "published":  "2026-12-23",
+    "summary":  [
+                    "좌우 패널의 폴더 탭 줄에 배경색을 넣어 바로 아래 경로와 한눈에 구분되게 했습니다"
+                ],
+    "notes":  "## 0.5.4\n### 요약\n- 좌우 패널의 폴더 탭 줄에 배경색을 넣어 바로 아래 경로와 한눈에 구분되게 했습니다\n\n### Changed\n- 패널 탭: 탭 줄 배경이 활성 패널은 파란색, 비활성 패널은 회색으로 표시됩니다. 선택한 탭은 아래 경로 줄과 같은 색으로 이어집니다 (라이트·다크 테마 모두)",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.4",
+    "history":  [
+                    {
+                        "version":  "0.5.3",
+                        "published":  "2026-12-22",
+                        "summary":  [
+                                        "Ctrl+←/→를 눌렀을 때 엑셀·워드 같은 문서 파일의 내부 파일이 열리던 문제를 고쳤습니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.5.2",
+                        "published":  "2026-12-19",
+                        "summary":  [
+                                        "왼쪽 사이드바의 드라이브에 마우스를 올리면 사용량 막대가 있는 툴팁이 바로 뜹니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.5.1",
+                        "published":  "2026-12-12",
+                        "summary":  [
+                                        "사용자 도구에 배치 파일(.bat/.cmd), PowerShell(.ps1), 셸 스크립트(.sh)를 넣으면 Windows Terminal에서 실행됩니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.5.0",
+                        "published":  "2026-12-11",
+                        "summary":  [
+                                        "자주 쓰는 앱이나 명령 묶음을 사용자 도구로 등록해 사이드바·메뉴·단축키로 바로 실행할 수 있습니다",
+                                        "사이드바 도구 목록에 보일 항목을 설정에서 직접 고릅니다 (기본은 5개만)"
+                                    ]
+                    },
+                    {
+                        "version":  "0.4.2",
+                        "published":  "2026-12-10",
+                        "summary":  [
+                                        "사이드바 맨 위 앱 이름이 이전 이름(TC Craft)으로 남아 있던 것을 SnackShell로 고쳤습니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.4.1",
+                        "published":  "2026-12-10",
+                        "summary":  [
+                                        "도움말 \u003e 오픈소스 라이선스에서 함께 배포하는 오픈소스 구성 요소의 고지를 볼 수 있습니다",
+                                        "정보 창 등의 소개 문구를 정리했습니다",
+                                        "같은 폴더에서 Ctrl+C → Ctrl+V 하면 탐색기처럼 사본을 만듭니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.4.0",
+                        "published":  "2026-12-09",
+                        "summary":  [
+                                        "앱 이름이 TotalCommanderCraft에서 SnackShell로 바뀌었습니다",
+                                        "기존 설정, 즐겨찾기, AI 대화 기록은 처음 실행할 때 자동으로 옮겨집니다"
+                                    ]
+                    },
+                    {
+                        "version":  "0.3.14",
+                        "published":  "2026-12-08",
+                        "summary":  [
+                                        "AI 도우미가 설치된 7-Zip으로 압축하고 풀 수 있습니다",
+                                        "휴지통보다 큰 파일을 지울 때 알 수 없는 오류 코드(0x80270027) 대신 이유를 알려 주고 영구 삭제할지 묻습니다"
+                                    ]
+                    }
+                ],
+    "installer":  {
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.4/SnackShell-Setup-0.5.4.exe",
+                      "sha256":  "0be5a928138d224e584d36f4f9177607c1c61d114bdacd11cc024e2027b651ef",
+                      "size":  13628297
+                  },
+    "platforms":  {
+                      "linux-x86_64":  {
+                                           "kind":  "deb",
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.4/snackshell_0.5.4_amd64.deb",
+                                           "sha256":  "ac448fe5593552563ede2d870814f006dd5c9fe850fa7365ea56f387ee53af8b",
+                                           "size":  26380776
+                                       }
+                  }
+}
