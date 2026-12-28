@@ -1,15 +1,22 @@
 {
     "schema":  1,
     "app":  "SnackShell",
-    "version":  "0.5.5",
-    "tag":  "SnackShell-v0.5.5",
-    "published":  "2026-12-23",
+    "version":  "0.5.6",
+    "tag":  "SnackShell-v0.5.6",
+    "published":  "2026-12-28",
     "summary":  [
-                    "시작 도중 프로그램이 꺼지면 다음 실행에서 스스로 복구를 시도합니다"
+                    "메모리 카드나 USB를 꽂고 빼면 왼쪽 드라이브 목록이 바로 갱신됩니다"
                 ],
-    "notes":  "## 0.5.5\r\n### 요약\r\n- 시작 도중 프로그램이 꺼지면 다음 실행에서 스스로 복구를 시도합니다\r\n\r\n### Fixed\r\n- 시작 실패 자동 복구: 지난 실행이 창을 띄우기 전에 끝났으면 창 위치와 탭을 초기화하고 시작합니다. 그래도 안 되면 기본 설정으로 열고, 이전 설정은 백업해 둡니다\r\n- 네트워크 위치: 마지막에 열어 둔 네트워크 폴더가 끊겨 있으면 시작이 오래 멈추던 문제를 고쳤습니다. 열 수 없으면 홈 폴더를 엽니다\r\n- 원인 기록: 비정상 종료의 원인(모듈, 오류 코드, 시작 단계)을 로그에 남깁니다",
-    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.5",
+    "notes":  "## 0.5.6\n### 요약\n- 메모리 카드나 USB를 꽂고 빼면 왼쪽 드라이브 목록이 바로 갱신됩니다\n\n### Fixed\n- 드라이브 목록 자동 갱신: 실행 중에 메모리 카드, USB 저장 장치를 꽂거나 빼도 사이드바가 그대로이던 문제를 고쳤습니다\n\n### Changed\n- 이동식 드라이브 표시: 사이드바에 메모리 카드와 USB의 볼륨 이름을 함께 표시하고, 카드가 없는 리더는 (비어 있음)으로 표시합니다",
+    "notesUrl":  "https://github.com/blacktip2000/app-releases/releases/tag/SnackShell-v0.5.6",
     "history":  [
+                    {
+                        "version":  "0.5.5",
+                        "published":  "2026-12-23",
+                        "summary":  [
+                                        "시작 도중 프로그램이 꺼지면 다음 실행에서 스스로 복구를 시도합니다"
+                                    ]
+                    },
                     {
                         "version":  "0.5.4",
                         "published":  "2026-12-23",
@@ -80,16 +87,16 @@
                     }
                 ],
     "installer":  {
-                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.5/SnackShell-Setup-0.5.5.exe",
-                      "sha256":  "5865cad28bf21b3722e8770f4aea209f9ff5c286b3e14dd5ec9dac94ebdaecc8",
-                      "size":  13641247
+                      "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.6/SnackShell-Setup-0.5.6.exe",
+                      "sha256":  "b7b44cfbba951d21bfda82dbe10068ea296e6b233d36a1f99ced0118f3824e4c",
+                      "size":  13647001
                   },
     "platforms":  {
                       "linux-x86_64":  {
                                            "kind":  "deb",
-                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.5/snackshell_0.5.5_amd64.deb",
-                                           "sha256":  "994e9c76e1c043fd53903242601943f8d306d2162e9542e980cca64d7feaaf63",
-                                           "size":  26387556
+                                           "url":  "https://github.com/blacktip2000/app-releases/releases/download/SnackShell-v0.5.6/snackshell_0.5.6_amd64.deb",
+                                           "sha256":  "c75c82be3fc7b9603c15b4afe3c23b9bcd0ed494c664aed0bea7c059160c5302",
+                                           "size":  26389472
                                        }
                   }
 }
